@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Unit A 全期單字總表｜2026 年 11 月號</title>
+<style>
+  :root {
+    --bg: #f8fafc; --card: #ffffff; --ink: #0f172a; --muted: #64748b; --border: #e2e8f0;
+    --primary: #2563eb; --primary-light: #eff6ff; --accent: #ea580c;
+    --gold: #b45309; --gold-bg: #fffbeb; --ok: #15803d; --ok-bg: #f0fdf4; --bad: #b91c1c; --bad-bg: #fef2f2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.6; padding-bottom: 4rem;
+  }
+  header {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); color: #fff;
+    padding: 2.2rem 1rem 2rem; text-align: center; position: relative;
+  }
+  header .back {
+    position: absolute; left: 1rem; top: 1rem; color: #cbd5e1; text-decoration: none;
+    font-size: 0.88rem; font-weight: 700;
+  }
+  header .back:hover { color: #fff; }
+  header .tag { display: inline-block; background: #2563eb; padding: 0.1rem 0.6rem; border-radius: 6px; font-size: 0.8rem; font-weight: 800; }
+  header h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); font-weight: 900; margin-top: 0.5rem; }
+  header p { color: #94a3b8; margin-top: 0.4rem; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 1rem; }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 0.6rem; margin: 1.3rem 0; }
+  .stat { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 0.7rem 0.9rem; }
+  .stat b { display: block; font-size: 1.5rem; font-weight: 900; }
+  .stat span { color: var(--muted); font-size: 0.82rem; font-weight: 700; }
+
+  .modebar { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+  .mode-btn {
+    flex: 1; min-width: 140px; border: 2px solid var(--border); background: #fff; border-radius: 12px;
+    padding: 0.65rem; font: inherit; font-weight: 900; cursor: pointer; color: var(--ink);
+  }
+  .mode-btn.active { border-color: var(--primary); background: var(--primary); color: #fff; }
+
+  .toolbar {
+    position: sticky; top: 0; z-index: 10; background: rgba(248, 250, 252, 0.96); backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--border); padding: 0.7rem 0; margin-bottom: 1rem;
+  }
+  .row { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+  .row + .row { margin-top: 0.5rem; }
+  .chip {
+    border: 1.5px solid var(--border); background: #fff; color: var(--ink); border-radius: 999px;
+    padding: 0.3rem 0.8rem; font: inherit; font-size: 0.85rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .chip:hover { border-color: var(--primary); }
+  .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .chip.toggle.active { background: var(--gold-bg); border-color: #f59e0b; color: var(--gold); }
+  .search {
+    flex: 1 1 200px; min-width: 0; border: 1.5px solid var(--border); border-radius: 999px;
+    padding: 0.4rem 0.9rem; font: inherit; font-size: 0.9rem; background: #fff;
+  }
+  .search:focus { outline: none; border-color: var(--primary); }
+  .label { color: var(--muted); font-size: 0.8rem; font-weight: 800; margin-right: 0.2rem; }
+
+  .unit-head { margin: 1.6rem 0 0.7rem; display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
+  .unit-head h2 { font-size: 1.15rem; font-weight: 900; }
+  .unit-head a { color: var(--primary); font-size: 0.82rem; font-weight: 700; text-decoration: none; }
+  .unit-head a:hover { text-decoration: underline; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0.8rem; }
+  .word {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 0.85rem 0.95rem;
+    display: flex; flex-direction: column; gap: 0.35rem; position: relative;
+  }
+  .word.known { opacity: 0.55; }
+  .w-top { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+  .w-en { font-size: 1.25rem; font-weight: 900; color: #1e3a8a; }
+  .w-ipa { color: var(--muted); font-size: 0.88rem; }
+  .w-pos { font-size: 0.75rem; font-weight: 800; background: #f1f5f9; color: #475569; padding: 0.05rem 0.45rem; border-radius: 6px; }
+  .w-star { font-size: 0.72rem; font-weight: 800; background: var(--gold-bg); color: var(--gold); border: 1px solid #fcd34d; padding: 0 0.4rem; border-radius: 6px; }
+  .w-zh { font-weight: 800; color: var(--accent); }
+  .w-note { color: var(--muted); font-size: 0.85rem; }
+  .w-ex { font-size: 0.92rem; color: #334155; border-left: 3px solid #bfdbfe; padding-left: 0.6rem; }
+  .w-actions { display: flex; gap: 0.35rem; margin-top: auto; padding-top: 0.3rem; flex-wrap: wrap; }
+  .icon-btn {
+    border: 1px solid var(--border); background: #fff; border-radius: 8px; padding: 0.25rem 0.55rem;
+    font: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; color: #334155;
+  }
+  .icon-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .icon-btn.on { background: var(--ok-bg); border-color: #86efac; color: var(--ok); }
+
+  /* 遮罩自我測驗 */
+  .hidden-part { background: #e2e8f0; color: transparent !important; border-radius: 6px; cursor: pointer; user-select: none; }
+  .hidden-part * { visibility: hidden; }
+
+  .supp { margin-top: 0.7rem; background: var(--card); border: 1px dashed #cbd5e1; border-radius: 12px; padding: 0.7rem 0.9rem; }
+  .supp-title { font-size: 0.85rem; font-weight: 900; color: var(--muted); margin-bottom: 0.4rem; }
+  .supp-list { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .supp-item {
+    border: 1px solid var(--border); border-radius: 8px; padding: 0.2rem 0.55rem; font-size: 0.85rem;
+    background: #f8fafc; cursor: pointer;
+  }
+  .supp-item:hover { border-color: var(--primary); }
+  .supp-item b { color: #1e3a8a; }
+  .supp-item i { font-style: normal; color: var(--muted); font-size: 0.78rem; margin: 0 0.2rem; }
+
+  .empty { color: var(--muted); text-align: center; padding: 2.5rem 0; }
+
+  /* 易混淆字 */
+  .confuse { margin-top: 2rem; background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .confuse h2 { font-size: 1.1rem; font-weight: 900; padding: 0.8rem 1rem; background: var(--primary-light); color: #1e3a8a; }
+  .confuse table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .confuse th, .confuse td { text-align: left; padding: 0.55rem 1rem; border-top: 1px solid var(--border); vertical-align: top; }
+  .confuse th { color: var(--muted); font-size: 0.8rem; }
+
+  /* 測驗 */
+  .quiz-setup, .quiz-box, .quiz-result { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.2rem; }
+  .quiz-setup h2, .quiz-result h2 { font-size: 1.15rem; font-weight: 900; margin-bottom: 0.6rem; }
+  .setup-grid { display: grid; gap: 0.8rem; }
+  .start-btn {
+    margin-top: 1rem; width: 100%; border: none; background: var(--primary); color: #fff; font: inherit;
+    font-weight: 900; font-size: 1rem; padding: 0.75rem; border-radius: 12px; cursor: pointer;
+  }
+  .start-btn:hover { background: #1d4ed8; }
+  .start-btn.ghost { background: #fff; color: var(--primary); border: 2px solid var(--primary); }
+  .q-progress { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.85rem; font-weight: 800; }
+  .bar { height: 6px; background: #e2e8f0; border-radius: 99px; margin: 0.4rem 0 1rem; overflow: hidden; }
+  .bar div { height: 100%; background: var(--primary); transition: width 0.2s; }
+  .q-prompt { font-size: 1.6rem; font-weight: 900; text-align: center; margin: 0.6rem 0 0.3rem; color: #1e3a8a; }
+  .q-prompt.zh { color: var(--accent); font-size: 1.35rem; }
+  .q-hint { text-align: center; color: var(--muted); font-size: 0.85rem; margin-bottom: 1rem; }
+  .q-listen { display: block; margin: 0.6rem auto 0.3rem; font-size: 2.2rem; background: var(--primary-light); border: 2px solid #bfdbfe; border-radius: 999px; width: 84px; height: 84px; cursor: pointer; }
+  .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.55rem; }
+  .opt {
+    border: 2px solid var(--border); background: #fff; border-radius: 12px; padding: 0.7rem 0.8rem;
+    font: inherit; font-weight: 800; text-align: left; cursor: pointer; color: var(--ink);
+  }
+  .opt:hover:not(:disabled) { border-color: var(--primary); }
+  .opt.correct { border-color: #22c55e; background: var(--ok-bg); color: var(--ok); }
+  .opt.wrong { border-color: #f87171; background: var(--bad-bg); color: var(--bad); }
+  .opt:disabled { cursor: default; }
+  .feedback { margin-top: 0.9rem; padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.92rem; display: none; }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--ok-bg); color: var(--ok); }
+  .feedback.bad { background: var(--bad-bg); color: var(--bad); }
+  .score-big { font-size: 2.6rem; font-weight: 900; color: var(--primary); text-align: center; }
+  .wrong-list { margin-top: 0.8rem; display: grid; gap: 0.4rem; }
+  .wrong-item { border: 1px solid #fecaca; background: var(--bad-bg); border-radius: 10px; padding: 0.5rem 0.75rem; font-size: 0.9rem; }
+  .wrong-item b { color: #1e3a8a; }
+  .result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  @media (max-width: 520px) { .result-actions { grid-template-columns: 1fr; } header .back { position: static; display: block; margin-bottom: 0.6rem; } }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="back" href="../../index.html#202611">← 回講義列表</a>
+  <span class="tag">UNIT A</span>
+  <h1>2026 年 11 月號・全期單字總表</h1>
+  <p>14 個單元・123 個核心單字・點 🔊 聽發音、遮住中英文自我檢測、隨機抽題測驗</p>
+</header>
+
+<main class="container">
+  <div class="stats" id="stats"></div>
+
+  <div class="modebar">
+    <button class="mode-btn active" data-mode="list">📚 單字瀏覽</button>
+    <button class="mode-btn" data-mode="quiz">🎯 隨機測驗</button>
+  </div>
+
+  <!-- ===== 瀏覽模式 ===== -->
+  <section id="list-view">
+    <div class="toolbar">
+      <div class="row" id="unit-chips"></div>
+      <div class="row">
+        <span class="label">遮罩</span>
+        <button class="chip toggle" data-mask="zh">遮中文</button>
+        <button class="chip toggle" data-mask="en">遮英文</button>
+        <span class="label" style="margin-left:0.4rem">篩選</span>
+        <button class="chip toggle" id="f-star">只看大考 *</button>
+        <button class="chip toggle" id="f-unknown">隱藏已熟記</button>
+        <button class="chip toggle" id="f-supp">顯示補充字彙</button>
+        <input class="search" id="search" type="search" placeholder="🔍 搜尋英文或中文" aria-label="搜尋單字" />
+      </div>
+    </div>
+    <div id="word-area"></div>
+
+    <div class="confuse">
+      <h2>⚠️ 易混淆字對照</h2>
+      <table>
+        <tr><th>對照</th><th>說明</th><th>單元</th></tr>
+        <tr><td><b>prove</b> vs. <b>proof</b></td><td>prove 是動詞「證明」；proof 是名詞「證據」（不可數，proof of N.／proof that...）</td><td>U2</td></tr>
+        <tr><td><b>delay</b>／<b>postpone</b>／<b>cancel</b></td><td>delay 多指非預期的「延誤」；postpone 是主動「延期」（＝put off）；cancel 是直接「取消」</td><td>U9</td></tr>
+        <tr><td><b>crispy</b> vs. <b>crunchy</b></td><td>crispy 偏「酥脆」（炸物、餅乾外皮）；crunchy 偏「咬下去喀滋作響的脆」（生菜、蘋果、堅果）</td><td>U10／U4</td></tr>
+        <tr><td><b>despite</b> vs. <b>although</b></td><td>despite 是介系詞，後接 N./V-ing；although 是連接詞，後接子句；despite of 是錯誤用法</td><td>U12</td></tr>
+        <tr><td><b>adapt</b> vs. <b>adopt</b></td><td>adapt (to N.) 是「適應」；adopt 是「採用；收養」</td><td>U13</td></tr>
+        <tr><td><b>suit</b> vs. <b>fit</b></td><td>suit 指顏色、風格「適合、好看」；fit 指尺寸「合身」</td><td>U10</td></tr>
+        <tr><td><b>creep</b>／<b>spin</b>／<b>sink</b> 三態</td><td>creep–crept–crept；spin–spun–spun；sink–sank–sunk</td><td>U1／U8／U13</td></tr>
+        <tr><td><b>staff</b> 一字多義</td><td>文中指「手杖、權杖」；更常見的是「全體員工」（集合名詞）</td><td>U11</td></tr>
+        <tr><td><b>plenty of</b></td><td>可接複數可數名詞或不可數名詞（plenty of shops／plenty of time），不需再加 a</td><td>U7</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== 測驗模式 ===== -->
+  <section id="quiz-view" hidden>
+    <div class="quiz-setup" id="quiz-setup">
+      <h2>🎯 隨機測驗設定</h2>
+      <div class="setup-grid">
+        <div class="row"><span class="label">範圍</span><span id="q-units" class="row"></span></div>
+        <div class="row"><span class="label">題型</span>
+          <button class="chip active" data-qtype="en2zh">看英選中</button>
+          <button class="chip" data-qtype="zh2en">看中選英</button>
+          <button class="chip" data-qtype="listen">聽音選字</button>
+          <button class="chip" data-qtype="mix">混合</button>
+        </div>
+        <div class="row"><span class="label">題數</span>
+          <button class="chip" data-qnum="10">10 題</button>
+          <button class="chip active" data-qnum="20">20 題</button>
+          <button class="chip" data-qnum="0">全部</button>
+        </div>
+      </div>
+      <button class="start-btn" id="start-quiz">開始測驗</button>
+    </div>
+
+    <div class="quiz-box" id="quiz-box" hidden>
+      <div class="q-progress"><span id="q-count"></span><span id="q-score"></span></div>
+      <div class="bar"><div id="q-bar"></div></div>
+      <div id="q-body"></div>
+      <div class="feedback" id="q-feedback"></div>
+      <button class="start-btn" id="q-next" hidden>下一題 →</button>
+    </div>
+
+    <div class="quiz-result" id="quiz-result" hidden></div>
+  </section>
+</main>
+
+<script>
+/* ===== 資料：各單元核心單字與補充字彙 =====
+   核心：[英文, 音標, 詞性, 中文, 補充說明, 例句, 大考*]
+   補充：[英文, 詞性, 中文, 大考*] */
+const BASE = '../';
+const UNITS = [
+  { n: 1, en: "The Story of Perseus and Medusa", zh: "柏修斯與梅杜莎的傳說", dir: "Unit1_The Story of Perseus and Medusa", words: [
+    ["warn", "[wɔrn]", "v.", "警告、提醒、告誡", "warn sb to V. 警告某人要……", "The sign warns drivers to slow down near the school.", 1],
+    ["pregnant", "[ˋprɛgnənt]", "adj.", "懷孕的", "", "There are special seats for pregnant women on this train.", 1],
+    ["furious", "[ˋfjʊrɪəs]", "adj.", "大發雷霆的、勃然大怒的", "", "Ally was furious because her brother ate all the cake.", 1],
+    ["gaze", "[gez]", "n.", "凝視、注視", "", "Jake's gaze followed the plane across the sky.", 1],
+    ["shiny", "[ˋʃaɪnɪ]", "adj.", "閃亮的；有光澤的", "", "The man's new shoes looked clean and shiny.", 1],
+    ["creep", "[krip]", "v.", "躡手躡腳地走；緩慢行進", "三態 creep–crept–crept", "I watched the small spider creep across the wall.", 1],
+    ["swift", "[swɪft]", "adj.", "迅速的；敏捷的", "", "The rabbit made a swift escape when it saw the dog.", 1],
+    ["sacrifice", "[ˋsækrə͵faɪs]", "n.", "祭品；獻祭、犧牲", "", "In some ancient societies, people were offered as sacrifices.", 1],
+    ["transform", "[trænsˋfɔrm]", "v.", "使轉變、轉換；使徹底改變", "", "The new furniture completely transformed the room.", 1],
+    ["wicked", "[ˋwɪkɪd]", "adj.", "邪惡的、壞心的", "", "The story is about a wicked prince and a brave hero.", 0],
+  ], supp: [
+    ["terrify", "v.", "使害怕（be terrified of N.）", 0], ["oracle", "n.", "神諭；神諭者", 0], ["prophecy", "n.", "預言", 0], ["shield", "n.", "盾牌；屏障", 1], ["swoop", "v.", "俯衝、向下猛撲", 0], ["athletics", "n.", "田徑運動；體育運動", 1], ["discus", "n.", "鐵餅", 0], ["veer", "v.", "改變方向（veer off course 偏離航線）", 0],
+  ]},
+  { n: 2, en: "Beat the Heat with Cold Water Instant Noodles", zh: "冷水泡麵，消暑新吃法", dir: "Unit2_Beat the Heat with Cold Water Instant Noodles", words: [
+    ["concept", "[ˋkɑnsɛpt]", "n.", "概念、想法", "turn a concept into reality 化概念為現實", "The concept of a car without a driver once seemed strange.", 1],
+    ["pour", "[pɔr]", "v.", "倒、傾倒（液體）；大量湧出", "", "Be careful when you pour the hot tea.", 1],
+    ["original", "[əˋrɪdʒənl]", "n.", "原作、真品", "文中指「原本的杯麵」", "The cover song sounds very different from the original.", 1],
+    ["proof", "[pruf]", "n.", "證明；證據", "N., proof that... 同位語", "Emily's good grades are proof of her hard work.", 1],
+  ], supp: [
+    ["soften", "v.", "（使）變軟", 0], ["chewy", "adj.", "有嚼勁的", 0], ["texture", "n.", "口感；質地", 1], ["soak", "v.", "浸泡；浸濕", 1],
+  ]},
+  { n: 3, en: "Earwax Is Not the Enemy", zh: "耳垢不是敵人", dir: "Unit3_Earwax Is Not the Enemy", words: [
+    ["injury", "[ˋɪndʒərɪ]", "n.", "傷害；損害", "", "The doctor said George's injury would get better soon.", 1],
+    ["dirt", "[dɝt]", "n.", "髒汙；泥土、塵土", "", "There was some dirt on my shoes after I walked in the forest.", 1],
+    ["substance", "[ˋsʌbstəns]", "n.", "物質", "", "The substance changed color when it was mixed with water.", 1],
+    ["infection", "[ɪnˋfɛkʃən]", "n.", "感染、感染症", "", "The infection made the man's skin red and painful.", 1],
+    ["damp", "[dæmp]", "adj.", "微濕的；潮濕的", "", "My clothes are still damp because of the sudden rain.", 1],
+  ], supp: [
+    ["earwax", "n.", "耳垢、耳屎（也可簡稱 wax）", 0], ["eardrum", "n.", "耳膜、鼓膜", 0],
+  ]},
+  { n: 4, en: "Sweet Sayings: Fun Apple Idioms", zh: "有趣的蘋果慣用語", dir: "Unit4_Sweet Sayings Fun Apple Idioms", words: [
+    ["idiom", "[ˋɪdɪəm]", "n.", "慣用語、成語", "補 saying n. 諺語、俗諺", "We learned some funny idioms in English class.", 1],
+    ["crunchy", "[ˋkrʌntʃɪ]", "adj.", "爽脆的、鮮脆的", "", "These carrots are fresh and crunchy.", 0],
+    ["nickname", "[ˋnɪk͵nem]", "n./v.", "綽號、暱稱；取綽號", "", "Our dog's nickname is Buddy because he is very friendly.", 1],
+    ["campaign", "[kæmˋpen]", "n.", "（政治、商業、社會方面的）活動、運動", "", "The school began a campaign to save water.", 1],
+    ["guarantee", "[͵gærənˋti]", "v.", "保證、擔保；確保", "", "A high price does not guarantee good quality.", 1],
+    ["device", "[dɪˋvaɪs]", "n.", "裝置；設備", "", "Smart devices can make daily life easier.", 1],
+    ["barrel", "[ˋbærəl]", "n.", "桶子、木桶", "", "Ian saw a wooden barrel beside the old house.", 0],
+    ["spoil", "[spɔɪl]", "v.", "（使食物）變質；弄糟、破壞；寵壞", "", "Hot weather can spoil fresh food quickly.", 1],
+    ["playful", "[ˋplefəl]", "adj.", "帶點調侃語氣的、鬧著玩的；愛玩耍的", "", "Julia used a playful tone when she said, \"Guess who won?\"", 1],
+    ["tease", "[tiz]", "v.", "取笑；逗弄、捉弄", "", "Thomas was teasing his brother for being afraid of a tiny spider.", 1],
+  ], supp: [
+    ["laptop", "n.", "筆記型電腦", 0], ["the Big Apple", "n.", "紐約市的暱稱", 0], ["the apple of sb's eye", "idiom", "某人的掌上明珠", 0], ["a bad apple", "idiom", "害群之馬", 0], ["apples and oranges", "idiom", "無法相提並論的兩件事", 0],
+  ]},
+  { n: 5, en: "Preparing for the Pet Hotel", zh: "寵物旅館入住準備", dir: "Unit5_Preparing for the Pet Hotel", words: [
+    ["throughout", "[θruˋaʊt]", "prep.", "自始至終；遍及、遍布", "", "The baby slept throughout the afternoon.", 1],
+    ["routine", "[ruˋtin]", "n.", "作息、例行事項；常規、慣例", "", "William's morning routine starts with a shower.", 1],
+    ["familiar", "[fəˋmɪljɚ]", "adj.", "熟悉的", "be familiar with N. 對……熟悉", "Elizabeth saw a familiar face in the crowd.", 1],
+    ["fortunate", "[ˋfɔrtʃənət]", "adj.", "幸運的", "", "We were fortunate to have good weather for the trip.", 1],
+  ], supp: [
+    ["vaccination", "n.", "疫苗接種", 1], ["deworm", "v.", "驅除寄生蟲", 0],
+  ]},
+  { n: 6, en: "Gracie Abrams: When Private Feelings Become Songs", zh: "葛蕾西：把內心感受寫成歌", dir: "Unit6_Gracie Abrams When Private Feelings Become Songs", words: [
+    ["private", "[ˋpraɪvɪt]", "adj.", "私密的、不公開的；私人的", "", "I don't like sharing private information online.", 1],
+    ["ordinary", "[ˋɔrdn͵ɛrɪ]", "adj.", "平凡的；普通的、平常的", "", "Nothing special happened; it was an ordinary weekend.", 1],
+    ["intimate", "[ˋɪntəmɪt]", "adj.", "親密的；私密的", "", "The wedding was a small and intimate event.", 1],
+    ["audience", "[ˋɔdɪəns]", "n.", "聽眾；觀眾", "集合名詞", "There were hundreds of people in the audience.", 1],
+    ["stage", "[stedʒ]", "n.", "舞台", "", "The singer walked onto the stage and started singing.", 1],
+    ["relationship", "[rɪˋleʃən͵ʃɪp]", "n.", "關係；人際關係", "字尾 -ship 表「身分、關係」", "Trust is one of the most important parts of a healthy relationship.", 1],
+    ["explore", "[ɪkˋsplor]", "v.", "探索；探究", "", "Reading books allows us to explore new ideas and ways of thinking.", 1],
+    ["energetic", "[͵ɛnɚˋdʒɛtɪk]", "adj.", "充滿活力的", "", "The dancers were energetic throughout the performance.", 1],
+    ["powerful", "[ˋpaʊɚfəl]", "adj.", "強而有力的；效力強的", "", "The movie has a powerful message about friendship.", 1],
+  ], supp: [
+    ["heartbreak", "n.", "心碎；傷心", 0], ["lyric", "n.", "歌詞（多用複數）", 0], ["filmmaker", "n.", "電影製作者", 0], ["catchy", "adj.", "琅琅上口的", 0], ["debut", "v.", "首次登場", 0],
+  ]},
+  { n: 7, en: "December in the Capital of Christmas", zh: "十二月，走進聖誕之都", dir: "Unit7_December in the Capital of Christmas", words: [
+    ["capital", "[ˋkæpətḷ]", "n.", "（某活動或領域的）中心；首都", "", "Paris is often called the fashion capital of the world.", 1],
+    ["decoration", "[͵dɛkəˋreʃən]", "n.", "裝飾品（可數）；裝飾（不可數）", "", "Many homes have bright decorations during Christmas.", 1],
+    ["cheerful", "[ˋtʃɪrfəl]", "adj.", "令人愉悅的、興高采烈的", "", "A cheerful song played on the radio.", 1],
+    ["celebration", "[͵sɛləˋbreʃən]", "n.", "慶典、慶祝活動；慶祝", "", "After the team won the game, they had a small celebration.", 1],
+    ["colorful", "[ˋkʌləfəl]", "adj.", "色彩繽紛的；色彩鮮艷的", "", "Scarlett wore a colorful dress to the party.", 1],
+    ["lively", "[ˋlaɪvlɪ]", "adj.", "熱鬧的；充滿活力的；生動的", "", "The café is always lively in the evening.", 0],
+    ["entertain", "[͵ɛntɚˋten]", "v.", "提供樂趣、消遣或娛樂", "", "The street dancers entertained many visitors.", 1],
+    ["neighborhood", "[ˋnebɚ͵hʊd]", "n.", "街區、地段；鄰近地區", "", "There are many small shops in this neighborhood.", 1],
+    ["rush", "[rʌʃ]", "v.", "匆忙、快速行動；急速行進", "", "Sophie made a mistake because she was rushing.", 1],
+    ["attraction", "[əˋtrækʃən]", "n.", "景點、具有吸引力的事物", "", "The museum is a great attraction for families.", 1],
+    ["wander", "[ˋwɑndɚ]", "v.", "閒逛、漫步；遊蕩", "", "Seth spent the afternoon wandering by the river.", 1],
+    ["plenty", "[ˋplɛntɪ]", "pron.", "大量、充足", "plenty of + 複數可數／不可數名詞", "Delilah brought plenty of food for everyone.", 1],
+  ], supp: [
+    ["architecture", "n.", "建築風格；建築學", 1], ["festive", "adj.", "有節慶氣氛的", 1], ["twinkle", "v.", "閃爍；閃耀", 0], ["canal", "n.", "運河；水道", 0], ["storybook", "n.", "故事書；童書", 0],
+  ]},
+  { n: 8, en: "The Wright Brothers: Learning to Fly", zh: "萊特兄弟：學會飛行", dir: "Unit8_The Wright Brothers Learning to Fly", words: [
+    ["aircraft", "[ˋɛr͵kræft]", "n.", "飛行器；飛機", "單複數同形", "A small aircraft landed safely at the airport.", 1],
+    ["experiment", "[ɪkˋspɛrəmənt]", "n.", "實驗、試驗", "", "Tom tried a simple experiment with ice.", 1],
+    ["effective", "[ɪˋfɛktɪv]", "adj.", "有效的；產生預期效果的", "", "The new method was simple but effective.", 1],
+    ["twist", "[twɪst]", "v.", "扭動、轉動", "補 warp v.（使）翹曲", "Stella twisted the towel to get the water out.", 1],
+    ["inaccurate", "[ɪnˋækjərət]", "adj.", "不準確的；不精確的", "字首 in- 表「不；相反」", "That clock is inaccurate and is five minutes slow.", 1],
+    ["remain", "[rɪˋmen]", "v.", "持續存在；仍然是、保持", "", "Piper left the room, but her bag remained on the chair.", 1],
+    ["mechanic", "[məˋkænɪk]", "n.", "技師；修理技工", "", "The bike mechanic fixed the broken wheel.", 0],
+    ["spin", "[spɪn]", "v.", "（使）快速旋轉", "三態 spin–spun–spun", "The ball spun while flying through the air.", 1],
+    ["roar", "[rɔr]", "v.", "（引擎、風等）發出轟鳴聲；吼叫", "", "The machine roared as it started to move.", 1],
+    ["freezing", "[ˋfrizɪŋ]", "adj.", "極冷的；冰冷的", "", "The lake was covered with ice after a freezing night.", 1],
+  ], supp: [
+    ["fascinate", "v.", "使著迷（be fascinated by N.）", 1], ["glide", "v.", "滑翔；滑行（glider n. 滑翔機）", 1], ["cardboard", "n.", "硬紙板", 0], ["upward", "adv.", "向上；朝上", 0], ["movable", "adj.", "可移動的", 1], ["propeller", "n.", "螺旋槳", 0],
+  ]},
+  { n: 9, en: "Translation Practice: From Flight Delays to Taroko", zh: "翻譯練習：從航班延誤到太魯閣", dir: "Unit9_Translation Practice From Flight Delays to Taroko", words: [
+    ["severe", "[səˋvɪr]", "adj.", "嚴重的、惡劣的", "severe weather 惡劣天氣", "Due to severe weather, all flights today were either canceled or delayed.", 0],
+    ["flight", "[flaɪt]", "n.", "航班、班機", "", "All flights today were canceled.", 0],
+    ["cancel", "[ˋkænsḷ]", "v.", "取消", "過去式 canceled／cancelled", "The concert was canceled because of the typhoon.", 0],
+    ["delay", "[dɪˋle]", "v./n.", "延誤", "", "Our train was delayed for two hours.", 0],
+    ["transportation", "[͵trænspɚˋteʃən]", "n.", "交通、交通運輸", "不可數", "Transportation, hotel stays, and other plans have to be rearranged.", 0],
+    ["stay", "[ste]", "n.", "停留、住宿（期間）", "hotel stay 飯店住宿", "We enjoyed our three-night stay at a small hotel by the sea.", 0],
+    ["accommodation", "[ə͵kɑməˋdeʃən]", "n.", "住宿、住處", "hotel accommodations 較正式", "The price of the tour includes flights and accommodation.", 0],
+    ["rearrange", "[͵riəˋrendʒ]", "v.", "重新安排", "re- 重新 ＋ arrange 安排", "We had to rearrange our plans because of the rain.", 0],
+    ["destination", "[͵dɛstəˋneʃən]", "n.", "旅遊目的地、景點", "", "Hualien is a popular destination for nature lovers.", 0],
+    ["long", "[lɔŋ]", "v.", "渴望、盼望", "long to V.／long for N.", "Many students long to travel abroad after graduation.", 0],
+    ["foreign", "[ˋfɔrɪn]", "adj.", "外國的", "", "Learning a foreign language opens many doors.", 0],
+    ["magnificent", "[mægˋnɪfəsənt]", "adj.", "壯麗的、宏偉的", "＝spectacular／breathtaking", "We watched a magnificent sunset from the mountaintop.", 0],
+    ["canyon", "[ˋkænjən]", "n.", "峽谷", "", "The river has cut a deep canyon through the rocks.", 0],
+    ["huge", "[hjudʒ]", "adj.", "巨大的", "＝enormous／massive", "A huge tree stands in the middle of the park.", 0],
+    ["amaze", "[əˋmez]", "v.", "使驚嘆、使大為驚訝", "", "The young pianist amazed everyone with her skill.", 0],
+    ["postpone", "[postˋpon]", "v.", "延期", "＝put off", "The game was postponed until next Friday.", 0],
+    ["venue", "[ˋvɛnju]", "n.", "場地、舉辦地點", "", "The venue for the concert can hold 5,000 people.", 0],
+    ["artifact", "[ˋɑrtɪ͵fækt]", "n.", "文物、手工藝品", "", "The museum displays ancient artifacts from all over Asia.", 0],
+  ], supp: [
+    ["tourist attraction", "n.", "觀光景點", 0], ["spectacular", "adj.", "壯觀的", 0], ["breathtaking", "adj.", "令人屏息的", 0], ["enormous", "adj.", "巨大的", 0], ["put off", "phr.", "延期", 0],
+  ]},
+  { n: 10, en: "Giving Compliments", zh: "讚美英語", dir: "Unit10_Giving Compliments", words: [
+    ["recipe", "[ˋrɛsəpi]", "n.", "食譜", "", "My mother gave me a recipe for chocolate cake.", 1],
+    ["admire", "[ədˋmaɪr]", "v.", "欽佩、佩服；讚賞；欣賞", "", "I admire my friend because she always helps others.", 1],
+    ["otherwise", "[ˋʌðɚ͵waɪz]", "adv.", "否則、要不然", "", "Take an umbrella; otherwise, you may get wet.", 1],
+    ["crispy", "[ˋkrɪspi]", "adj.", "脆的、酥脆的", "", "Kevin ordered crispy fried chicken online.", 1],
+    ["haircut", "[ˋhɛr͵kʌt]", "n.", "剪髮；剪後的髮型", "補 hairstyle n. 髮型、造型", "Alice wants to try a new haircut for the summer.", 1],
+    ["suit", "[sut]", "v.", "適合；符合", "", "I think Theo's blue shirt really suits him.", 1],
+    ["defense", "[dɪˋfɛns]", "n.", "防守；防衛", "", "My brother plays in defense on his soccer team.", 1],
+    ["absolutely", "[ˋæbsə͵lutli]", "adv.", "一點也沒錯（口語）；完全地；絕對地", "", "Andrew is absolutely certain about his answer.", 1],
+  ], supp: [
+    ["filter", "n.", "濾鏡；過濾器", 1], ["persistence", "n.", "毅力；堅持不懈", 0], ["batch", "n.", "一批（烘焙食品）", 0], ["hustle", "n.", "拼勁；活力", 0], ["unforgettable", "adj.", "令人難忘的", 1], ["three-pointer", "n.", "（籃球）三分球", 0],
+  ]},
+  { n: 11, en: "Move Over, Santa: Other Winter Legends You Should Know", zh: "聖誕老人讓一讓：冬日傳奇人物", dir: "Unit11_Move Over Santa Other Winter Legends You Should Know", words: [
+    ["frighten", "[ˋfraɪtn]", "v.", "使害怕；使驚嚇", "", "The sudden noise frightened the birds away.", 1],
+    ["naughty", "[ˋnɔtɪ]", "adj.", "頑皮的；不聽話的", "", "The naughty puppy chewed my shoes.", 1],
+    ["sack", "[sæk]", "n.", "大袋子；麻袋", "", "The farmer carried a heavy sack of rice.", 1],
+    ["rotten", "[ˋrɑtn]", "adj.", "腐爛的；腐敗的", "", "The apple was rotten, so I couldn't eat it.", 0],
+    ["eagerly", "[ˋigɚlɪ]", "adv.", "急切地；渴望地", "", "The children waited eagerly to open their presents.", 0],
+    ["frost", "[frɔst]", "n.", "霜；霜凍", "", "A thin layer of frost covered the grass in the morning.", 0],
+    ["staff", "[stæf]", "n.", "手杖；權杖", "另指「全體員工」", "The old man leaned on his staff as he walked.", 1],
+    ["obedient", "[oˋbidɪənt]", "adj.", "聽話的；順從的", "", "The teacher praised the students for being obedient.", 0],
+    ["coal", "[kol]", "n.", "煤、煤炭", "", "Many countries are using less coal to reduce air pollution.", 1],
+  ], supp: [
+    ["sleigh", "n.", "雪橇", 0], ["maiden", "n.", "少女；姑娘", 1], ["broomstick", "n.", "掃帚柄", 0], ["misbehave", "v.", "表現不良、行為不端", 0], ["mischief", "n.", "惡作劇；搗蛋", 0],
+  ]},
+  { n: 12, en: "Boxing Day: The Second Christmas", zh: "節禮日：第二個聖誕節", dir: "Unit12_Boxing Day The Second Christmas", words: [
+    ["despite", "[dɪˋspaɪt]", "prep.", "儘管；雖然", "後接名詞或動名詞", "Despite his fear, he gave a speech in front of the class.", 1],
+    ["generosity", "[͵dʒɛnəˋrɑsətɪ]", "n.", "慷慨；寬宏大量", "", "We should show generosity to people in need.", 1],
+    ["feast", "[fist]", "n.", "（宗教）節日；饗宴、盛宴", "", "The family prepared a huge feast for the holiday.", 1],
+    ["associate", "[əˋsoʃɪ͵et]", "v.", "使聯想到、使有關聯", "A be associated with B", "People often associate exercise with a healthy lifestyle.", 1],
+    ["charity", "[ˋtʃærətɪ]", "n.", "慈善（不可數）；慈善團體（可數）", "補 charitable adj. 慈善的", "Julia raised money for a charity that helps children.", 1],
+    ["electronics", "[ɪ͵lɛkˋtrɑnɪks]", "n.", "電子產品（作複數用）；電子學", "", "My brother loves learning about the latest electronics.", 1],
+    ["clothing", "[ˋkloðɪŋ]", "n.", "（總稱）服裝；衣服", "不可數", "When traveling in winter, you should bring warm clothing.", 1],
+    ["bargain", "[ˋbɑrgən]", "n.", "便宜貨、廉價品", "bargain hunter 撿便宜的人", "If you shop during the sale, you might find some good bargains.", 1],
+    ["grab", "[græb]", "v.", "迅速取得；抓住", "", "Penelope grabbed her bag and ran out of the house.", 1],
+    ["stretch", "[strɛtʃ]", "v.", "（時間）持續、延續", "", "The chess game stretched on longer than I expected.", 1],
+  ], supp: [
+    ["donation", "n.", "捐款；捐贈", 0], ["leftover", "n./adj.", "剩餘食物（常用複數）；剩餘的", 0], ["evolve", "v.", "逐步發展", 0], ["considerably", "adv.", "大幅度地", 0], ["slash", "v.", "大幅削減", 0], ["massive", "adj.", "大量的、大規模的", 0], ["worldwide", "adv.", "在世界各地", 0],
+  ]},
+  { n: 13, en: "Surviving the Big Chill: From Frozen Frogs to Arctic Foxes", zh: "極寒求生術：從結凍的青蛙到北極狐", dir: "Unit13_Surviving the Big Chill From Frozen Frogs to Arctic Foxes", words: [
+    ["creature", "[ˋkritʃɚ]", "n.", "生物、動物", "", "There are many unusual creatures at the bottom of the ocean.", 1],
+    ["fatal", "[ˋfetḷ]", "adj.", "致命的、致死的", "", "A bite from some types of snake can be fatal.", 1],
+    ["chemistry", "[ˋkɛmɪstri]", "n.", "化學；化學作用", "補 chemical n./adj. 化學物質；化學的", "Fireworks depend on chemistry to produce those brilliant colors.", 1],
+    ["oxygen", "[ˋɑksədʒən]", "n.", "氧氣", "", "Humans need oxygen to breathe.", 1],
+    ["vessel", "[ˋvɛsḷ]", "n.", "血管；容器", "blood vessel 血管", "Doctors say that regular exercise helps keep your blood vessels healthy.", 1],
+    ["physical", "[ˋfɪzɪkḷ]", "adj.", "身體的；物質的", "", "Some outdoor jobs require a lot of physical strength.", 1],
+    ["adapt", "[əˋdæpt]", "v.", "適應（新情況）；使適應", "adapt to N.；補 adaptation n. 適應", "Plants can adapt to different amounts of sunlight.", 1],
+    ["paw", "[pɔ]", "n.", "（動物的）腳掌", "", "The bear used its paw to catch fish in the river.", 1],
+    ["sink", "[sɪŋk]", "v.", "下沉、下陷；使下沉", "三態 sink–sank–sunk", "The boat began to sink after hitting a large rock.", 1],
+    ["protective", "[prəˋtɛktɪv]", "adj.", "保護的、防護的", "", "Ella bought a protective case for her phone.", 1],
+  ], supp: [
+    ["migrate", "v.", "遷徙；移居", 0], ["hibernate", "v.", "（動物）冬眠", 0], ["crystal", "n.", "結晶體（ice crystal 冰晶）", 1], ["metabolism", "n.", "新陳代謝", 1], ["antifreeze", "n.", "防凍劑", 0], ["mammal", "n.", "哺乳類動物", 1], ["Celsius", "adj.", "攝氏的", 1],
+  ]},
+  { n: 14, en: "Giving Instructions: How to Make French Toast", zh: "寫出清楚的步驟說明：法式吐司", dir: "Unit14_Giving Instructions", words: [
+    ["slice", "[slaɪs]", "n.", "（食物切下的）一片、一塊", "", "I took a slice of cake from the tray.", 1],
+    ["crack", "[kræk]", "v.", "打破（蛋殼）；使破裂", "", "Diana cracked her phone screen by accident this morning.", 1],
+    ["dip", "[dɪp]", "v.", "把……浸入、蘸入", "dip sth in／into N.", "Jeremy dipped some fresh bread in the soup.", 1],
+    ["melt", "[mɛlt]", "v.", "（使）融化；（使）熔化", "", "The cheese melted on top of the pizza.", 1],
+  ], supp: [
+    ["optional", "adj.", "可選擇的；非必要的", 1], ["cinnamon", "n.", "肉桂粉；肉桂", 0], ["vanilla extract", "n.", "香草精", 0], ["topping", "n.", "（灑在食物上的）配料", 0],
+  ]},
+];
+
+/* 攤平成單字清單 */
+const ALL = [];
+UNITS.forEach(u => u.words.forEach((w, i) => ALL.push({
+  id: u.n + ':' + w[0], unit: u.n, en: w[0], ipa: w[1], pos: w[2], zh: w[3], note: w[4], ex: w[5], star: !!w[6],
+})));
+
+/* ===== 小工具 ===== */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $ = id => document.getElementById(id);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+function speak(text, rate) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  u.rate = rate || 0.9;
+  const v = window.speechSynthesis.getVoices().find(v => /en-US/i.test(v.lang));
+  if (v) u.voice = v;
+  window.speechSynthesis.speak(u);
+}
+if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
+
+/* 已熟記（存在瀏覽器，失敗也不影響使用） */
+const KNOWN_KEY = 'vocab-202611-known';
+let known = new Set();
+try { known = new Set(JSON.parse(localStorage.getItem(KNOWN_KEY) || '[]')); } catch (e) {}
+function saveKnown() { try { localStorage.setItem(KNOWN_KEY, JSON.stringify([...known])); } catch (e) {} }
+
+/* ===== 統計 ===== */
+function renderStats() {
+  const starN = ALL.filter(w => w.star).length;
+  const suppN = UNITS.reduce((s, u) => s + u.supp.length, 0);
+  $('stats').innerHTML = [
+    [UNITS.length, '個單元'], [ALL.length, '個核心單字'], [starN, '個大考 * 字彙'], [suppN, '個補充字彙'], [known.size, '個已熟記'],
+  ].map(([n, t]) => `<div class="stat"><b>${n}</b><span>${t}</span></div>`).join('');
+}
+
+/* ===== 瀏覽模式 ===== */
+const state = { unit: 'all', mask: null, star: false, hideKnown: false, supp: false, q: '' };
+
+function renderChips() {
+  const chips = [['all', `全部 ${ALL.length}`]].concat(UNITS.map(u => [String(u.n), `U${u.n}`]));
+  $('unit-chips').innerHTML = '<span class="label">單元</span>' + chips.map(([k, t]) =>
+    `<button class="chip${state.unit === k ? ' active' : ''}" data-unit="${k}">${t}</button>`).join('');
+}
+
+function wordCard(w) {
+  const isKnown = known.has(w.id);
+  const mZh = state.mask === 'zh' ? ' hidden-part' : '';
+  const mEn = state.mask === 'en' ? ' hidden-part' : '';
+  return `<div class="word${isKnown ? ' known' : ''}">
+    <div class="w-top">
+      <span class="w-en${mEn}" data-reveal>${esc(w.en)}</span>
+      <span class="w-ipa${mEn}" data-reveal>${esc(w.ipa)}</span>
+      <span class="w-pos">${esc(w.pos)}</span>
+      ${w.star ? '<span class="w-star" title="大考出現過的字彙">大考 *</span>' : ''}
+    </div>
+    <div class="w-zh${mZh}" data-reveal>${esc(w.zh)}</div>
+    ${w.note ? `<div class="w-note${mZh}" data-reveal>💡 ${esc(w.note)}</div>` : ''}
+    <div class="w-ex${mEn}" data-reveal>${esc(w.ex)}</div>
+    <div class="w-actions">
+      <button class="icon-btn" data-say="${esc(w.en)}" data-rate="0.85">🔊 單字</button>
+      <button class="icon-btn" data-say="${esc(w.ex)}" data-rate="0.95">🔊 例句</button>
+      <button class="icon-btn" data-say="${esc(w.ex)}" data-rate="0.7">🐢 慢速</button>
+      <button class="icon-btn${isKnown ? ' on' : ''}" data-known="${esc(w.id)}">${isKnown ? '✅ 已熟記' : '☐ 熟記'}</button>
+    </div>
+  </div>`;
+}
+
+function renderList() {
+  const q = state.q.trim().toLowerCase();
+  const html = UNITS.filter(u => state.unit === 'all' || String(u.n) === state.unit).map(u => {
+    const words = ALL.filter(w => w.unit === u.n)
+      .filter(w => !state.star || w.star)
+      .filter(w => !state.hideKnown || !known.has(w.id))
+      .filter(w => !q || (w.en + ' ' + w.zh + ' ' + w.note).toLowerCase().includes(q));
+    const supp = state.supp ? u.supp.filter(s => (!state.star || s[3]) && (!q || (s[0] + s[2]).toLowerCase().includes(q))) : [];
+    if (!words.length && !supp.length) return '';
+    return `<div class="unit-head">
+        <h2>Unit ${u.n}｜${esc(u.en)}</h2>
+        <a href="${BASE + encodeURI(u.dir)}/03_互動圖文學習講義.html">開啟講義 →</a>
+      </div>
+      <div class="grid">${words.map(wordCard).join('')}</div>
+      ${supp.length ? `<div class="supp"><div class="supp-title">📎 補充字彙（點一下聽發音）</div><div class="supp-list">${
+        supp.map(s => `<span class="supp-item" data-say="${esc(s[0])}" data-rate="0.85"><b>${esc(s[0])}</b><i>${esc(s[1])}</i>${esc(s[2])}${s[3] ? ' <i>*</i>' : ''}</span>`).join('')
+      }</div></div>` : ''}`;
+  }).join('');
+  $('word-area').innerHTML = html || '<div class="empty">沒有符合條件的單字</div>';
+}
+
+$('unit-chips').addEventListener('click', e => {
+  const b = e.target.closest('[data-unit]');
+  if (!b) return;
+  state.unit = b.dataset.unit;
+  renderChips(); renderList();
+});
+document.querySelectorAll('[data-mask]').forEach(b => b.addEventListener('click', () => {
+  state.mask = state.mask === b.dataset.mask ? null : b.dataset.mask;
+  document.querySelectorAll('[data-mask]').forEach(x => x.classList.toggle('active', x.dataset.mask === state.mask));
+  renderList();
+}));
+[['f-star', 'star'], ['f-unknown', 'hideKnown'], ['f-supp', 'supp']].forEach(([id, key]) => $(id).addEventListener('click', () => {
+  state[key] = !state[key];
+  $(id).classList.toggle('active', state[key]);
+  renderList();
+}));
+$('search').addEventListener('input', e => { state.q = e.target.value; renderList(); });
+
+$('word-area').addEventListener('click', e => {
+  const say = e.target.closest('[data-say]');
+  if (say) { speak(say.dataset.say, parseFloat(say.dataset.rate)); return; }
+  const kn = e.target.closest('[data-known]');
+  if (kn) {
+    const id = kn.dataset.known;
+    known.has(id) ? known.delete(id) : known.add(id);
+    saveKnown(); renderStats(); renderList();
+    return;
+  }
+  const hid = e.target.closest('.hidden-part');
+  if (hid) hid.classList.remove('hidden-part');
+});
+
+/* ===== 測驗模式 ===== */
+const qs = { units: new Set(UNITS.map(u => u.n)), type: 'en2zh', num: 20, list: [], i: 0, score: 0, wrong: [] };
+
+function renderQUnits() {
+  const allOn = qs.units.size === UNITS.length;
+  $('q-units').innerHTML = `<button class="chip${allOn ? ' active' : ''}" data-qunit="all">全部</button>` +
+    UNITS.map(u => `<button class="chip${!allOn && qs.units.has(u.n) ? ' active' : ''}" data-qunit="${u.n}">U${u.n}</button>`).join('');
+}
+$('q-units').addEventListener('click', e => {
+  const b = e.target.closest('[data-qunit]');
+  if (!b) return;
+  if (b.dataset.qunit === 'all') qs.units = new Set(UNITS.map(u => u.n));
+  else {
+    const n = Number(b.dataset.qunit);
+    if (qs.units.size === UNITS.length) qs.units = new Set([n]);
+    else if (qs.units.has(n)) { qs.units.delete(n); if (!qs.units.size) qs.units = new Set(UNITS.map(u => u.n)); }
+    else qs.units.add(n);
+  }
+  renderQUnits();
+});
+function chipGroup(attr, key, parse) {
+  document.querySelectorAll(`[data-${attr}]`).forEach(b => b.addEventListener('click', () => {
+    qs[key] = parse(b.dataset[attr.replace(/-./g, m => m[1].toUpperCase())]);
+    document.querySelectorAll(`[data-${attr}]`).forEach(x => x.classList.toggle('active', x === b));
+  }));
+}
+chipGroup('qtype', 'type', String);
+chipGroup('qnum', 'num', Number);
+
+function startQuiz(pool) {
+  let list = shuffle(pool || ALL.filter(w => qs.units.has(w.unit)));
+  if (!pool && qs.num) list = list.slice(0, qs.num);
+  qs.list = list.map(w => ({ w, type: qs.type === 'mix' ? ['en2zh', 'zh2en', 'listen'][Math.floor(Math.random() * 3)] : qs.type }));
+  qs.i = 0; qs.score = 0; qs.wrong = [];
+  $('quiz-setup').hidden = true; $('quiz-result').hidden = true; $('quiz-box').hidden = false;
+  renderQ();
+}
+$('start-quiz').addEventListener('click', () => startQuiz());
+
+function distractors(w, field) {
+  /* 優先抽同詞性，再補其他字，避免中文意思重複 */
+  const seen = new Set([w[field]]);
+  const same = shuffle(ALL.filter(x => x.id !== w.id && x.pos === w.pos));
+  const rest = shuffle(ALL.filter(x => x.id !== w.id && x.pos !== w.pos));
+  const out = [];
+  for (const x of same.concat(rest)) {
+    if (out.length === 3) break;
+    if (seen.has(x[field])) continue;
+    seen.add(x[field]); out.push(x);
+  }
+  return out;
+}
+
+function renderQ() {
+  const { w, type } = qs.list[qs.i];
+  const total = qs.list.length;
+  $('q-count').textContent = `第 ${qs.i + 1} / ${total} 題`;
+  $('q-score').textContent = `答對 ${qs.score}`;
+  $('q-bar').style.width = (qs.i / total * 100) + '%';
+  const field = type === 'en2zh' ? 'zh' : 'en';
+  const opts = shuffle([w].concat(distractors(w, field)));
+  let prompt;
+  if (type === 'en2zh') prompt = `<div class="q-prompt">${esc(w.en)} <button class="icon-btn" data-say="${esc(w.en)}">🔊</button></div><div class="q-hint">${esc(w.pos)}・選出正確的中文意思</div>`;
+  else if (type === 'zh2en') prompt = `<div class="q-prompt zh">${esc(w.zh)}</div><div class="q-hint">${esc(w.pos)}・選出對應的英文單字</div>`;
+  else prompt = `<button class="q-listen" data-say="${esc(w.en)}" aria-label="播放發音">🔊</button><div class="q-hint">點喇叭再聽一次・選出你聽到的單字</div>`;
+  $('q-body').innerHTML = prompt + `<div class="opts">${opts.map(o =>
+    `<button class="opt" data-ok="${o.id === w.id ? 1 : 0}">${esc(o[field])}</button>`).join('')}</div>`;
+  $('q-feedback').className = 'feedback';
+  $('q-next').hidden = true;
+  if (type === 'listen') setTimeout(() => speak(w.en, 0.85), 250);
+}
+
+$('q-body').addEventListener('click', e => {
+  const say = e.target.closest('[data-say]');
+  if (say) { speak(say.dataset.say, 0.85); return; }
+  const opt = e.target.closest('.opt');
+  if (!opt || opt.disabled) return;
+  const { w } = qs.list[qs.i];
+  const ok = opt.dataset.ok === '1';
+  document.querySelectorAll('#q-body .opt').forEach(b => {
+    b.disabled = true;
+    if (b.dataset.ok === '1') b.classList.add('correct');
+  });
+  if (ok) qs.score++; else { opt.classList.add('wrong'); qs.wrong.push(w); }
+  const fb = $('q-feedback');
+  fb.className = 'feedback show ' + (ok ? 'ok' : 'bad');
+  fb.innerHTML = `${ok ? '✅ 答對了！' : '❌ 答錯了。'} <b>${esc(w.en)}</b> ${esc(w.ipa)} ${esc(w.pos)} ${esc(w.zh)}（Unit ${w.unit}）<br><span style="color:#334155">${esc(w.ex)}</span>`;
+  $('q-score').textContent = `答對 ${qs.score}`;
+  $('q-next').hidden = false;
+  $('q-next').textContent = qs.i + 1 < qs.list.length ? '下一題 →' : '看成績 →';
+  speak(w.en, 0.85);
+});
+
+$('q-next').addEventListener('click', () => {
+  qs.i++;
+  if (qs.i < qs.list.length) renderQ(); else showResult();
+});
+
+function showResult() {
+  const total = qs.list.length;
+  const pct = Math.round(qs.score / total * 100);
+  const msg = pct === 100 ? '🏆 全對！這期單字你已經掌握了。' : pct >= 80 ? '👍 很穩，把錯的字再看一次就好。' : pct >= 60 ? '💪 及格了，錯的字建議回講義看例句。' : '📖 建議先回「單字瀏覽」用遮罩模式複習一輪。';
+  $('quiz-box').hidden = true;
+  const r = $('quiz-result');
+  r.hidden = false;
+  r.innerHTML = `<h2>🎉 測驗完成</h2>
+    <div class="score-big">${qs.score} / ${total}</div>
+    <p style="text-align:center;color:var(--muted);margin-bottom:0.8rem">${msg}</p>
+    ${qs.wrong.length ? `<div class="supp-title">❌ 答錯的字（${qs.wrong.length}）</div><div class="wrong-list">${qs.wrong.map(w =>
+      `<div class="wrong-item"><b>${esc(w.en)}</b> ${esc(w.ipa)} ${esc(w.pos)} ${esc(w.zh)}　<span style="color:var(--muted)">Unit ${w.unit}</span>
+       <button class="icon-btn" data-say="${esc(w.en)}">🔊</button></div>`).join('')}</div>` : ''}
+    <div class="result-actions" style="margin-top:1rem">
+      ${qs.wrong.length ? '<button class="start-btn" id="retry-wrong">🔁 只重考答錯的字</button>' : ''}
+      <button class="start-btn ghost" id="back-setup">⚙️ 重新設定測驗</button>
+    </div>`;
+}
+$('quiz-result').addEventListener('click', e => {
+  const say = e.target.closest('[data-say]');
+  if (say) { speak(say.dataset.say, 0.85); return; }
+  if (e.target.id === 'retry-wrong') startQuiz(qs.wrong.slice());
+  if (e.target.id === 'back-setup') { $('quiz-result').hidden = true; $('quiz-setup').hidden = false; }
+});
+
+/* ===== 模式切換 ===== */
+document.querySelectorAll('.mode-btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.mode-btn').forEach(x => x.classList.toggle('active', x === b));
+  const quiz = b.dataset.mode === 'quiz';
+  $('list-view').hidden = quiz;
+  $('quiz-view').hidden = !quiz;
+  window.speechSynthesis && window.speechSynthesis.cancel();
+}));
+
+renderStats(); renderChips(); renderList(); renderQUnits();
+</script>
+</body>
+</html>
