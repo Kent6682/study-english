@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Unit B 日常情境對話｜2026 年 11 月號</title>
+<style>
+  :root {
+    --bg: #f8fafc; --card: #ffffff; --ink: #0f172a; --muted: #64748b; --border: #e2e8f0;
+    --primary: #2563eb; --primary-light: #eff6ff; --accent: #ea580c;
+    --gold: #b45309; --gold-bg: #fffbeb; --ok: #15803d; --ok-bg: #f0fdf4; --bad: #b91c1c; --bad-bg: #fef2f2;
+    --hl: #fef3c7; --hl-line: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.6; padding-bottom: 4rem;
+  }
+  button { font: inherit; }
+  header {
+    background: linear-gradient(135deg, #134e4a 0%, #0f172a 100%); color: #fff;
+    padding: 2.2rem 1rem 2rem; text-align: center; position: relative;
+  }
+  header .back { position: absolute; left: 1rem; top: 1rem; color: #cbd5e1; text-decoration: none; font-size: 0.88rem; font-weight: 700; }
+  header .back:hover { color: #fff; }
+  header .tag { display: inline-block; background: #0d9488; padding: 0.1rem 0.6rem; border-radius: 6px; font-size: 0.8rem; font-weight: 800; }
+  header h1 { font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 900; margin-top: 0.5rem; }
+  header p { color: #94a3b8; margin-top: 0.4rem; }
+  .container { max-width: 900px; margin: 0 auto; padding: 0 1rem; }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 0.6rem; margin: 1.2rem 0; }
+  .stat { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 0.6rem 0.85rem; }
+  .stat b { display: block; font-size: 1.4rem; font-weight: 900; }
+  .stat span { color: var(--muted); font-size: 0.8rem; font-weight: 700; }
+
+  .toolbar {
+    position: sticky; top: 0; z-index: 20; background: rgba(248, 250, 252, 0.96); backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--border); padding: 0.6rem 0; margin-bottom: 1rem;
+  }
+  .scene-chips { display: flex; gap: 0.4rem; overflow-x: auto; padding-bottom: 0.15rem; scrollbar-width: thin; }
+  .chip {
+    border: 1.5px solid var(--border); background: #fff; color: var(--ink); border-radius: 999px;
+    padding: 0.3rem 0.8rem; font-size: 0.85rem; font-weight: 800; cursor: pointer; white-space: nowrap; flex: none;
+  }
+  .chip b { color: var(--primary); margin-right: 0.15rem; }
+  .chip:hover { border-color: var(--primary); }
+  .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .chip.active b { color: #dbeafe; }
+
+  .scene-head { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1rem 1.1rem; }
+  .scene-num { font-size: 0.78rem; font-weight: 900; color: #0d9488; letter-spacing: 1px; }
+  .scene-head h2 { font-size: 1.35rem; font-weight: 900; line-height: 1.3; }
+  .scene-head h2 small { display: block; font-size: 0.95rem; color: var(--muted); font-weight: 700; }
+  .setting { color: #334155; margin-top: 0.4rem; font-size: 0.92rem; }
+  .cast { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; font-size: 0.85rem; color: var(--muted); align-items: center; }
+  .cast-item { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--ink); font-weight: 700; }
+  .targets { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.7rem; align-items: center; }
+  .label { color: var(--muted); font-size: 0.8rem; font-weight: 800; margin-right: 0.2rem; }
+  .tchip {
+    border: 1px solid #fcd34d; background: var(--hl); color: #92400e; border-radius: 8px;
+    padding: 0.1rem 0.5rem; font-size: 0.82rem; font-weight: 800; cursor: pointer;
+  }
+  .tchip small { color: #b45309; font-weight: 700; margin-left: 0.2rem; }
+
+  .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.45rem; margin: 0.9rem 0 0.6rem; }
+  .mode-btn {
+    border: 2px solid var(--border); background: #fff; border-radius: 12px; padding: 0.55rem 0.3rem;
+    font-weight: 900; cursor: pointer; color: var(--ink); font-size: 0.92rem;
+  }
+  .mode-btn.active { border-color: var(--primary); background: var(--primary); color: #fff; }
+  .controls { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-bottom: 0.8rem; }
+  .ctl {
+    border: 1.5px solid var(--border); background: #fff; border-radius: 10px; padding: 0.35rem 0.7rem;
+    font-size: 0.85rem; font-weight: 800; cursor: pointer; color: #334155;
+  }
+  .ctl:hover { border-color: var(--primary); color: var(--primary); }
+  .ctl.on { background: var(--gold-bg); border-color: #f59e0b; color: var(--gold); }
+  .ctl.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .ctl.primary.on { background: #1e40af; border-color: #1e40af; color: #fff; }
+  .role-pick { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; width: 100%; }
+  .tip { font-size: 0.82rem; color: var(--muted); width: 100%; }
+
+  /* 對話泡泡 */
+  .lines { display: flex; flex-direction: column; gap: 0.7rem; }
+  .msg { display: flex; gap: 0.5rem; align-items: flex-start; }
+  .msg.side-r { flex-direction: row-reverse; }
+  .av {
+    flex: none; width: 34px; height: 34px; border-radius: 50%; color: #fff; font-weight: 900; font-style: normal;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 0.9rem;
+  }
+  .cast .av { width: 22px; height: 22px; font-size: 0.7rem; }
+  .msg-main { max-width: min(85%, 620px); display: flex; flex-direction: column; }
+  .msg.side-r .msg-main { align-items: flex-end; }
+  .who { font-size: 0.75rem; font-weight: 800; color: var(--muted); margin: 0 0.3rem 0.1rem; }
+  .who span { font-weight: 700; }
+  .bubble {
+    background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 0.55rem 0.8rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04); transition: box-shadow 0.2s;
+  }
+  .msg.side-l .bubble { border-top-left-radius: 4px; }
+  .msg.side-r .bubble { background: var(--primary-light); border-color: #bfdbfe; border-top-right-radius: 4px; }
+  .en { font-size: 1.02rem; color: var(--ink); }
+  .zh { font-size: 0.86rem; color: var(--muted); margin-top: 0.2rem; }
+  .say {
+    border: none; background: transparent; cursor: pointer; font-size: 0.95rem; margin-left: 0.25rem;
+    padding: 0 0.15rem; vertical-align: baseline; opacity: 0.75;
+  }
+  .say:hover { opacity: 1; }
+  .tw {
+    border: none; border-bottom: 2px solid var(--hl-line); background: var(--hl); color: inherit; font-weight: 800;
+    border-radius: 4px; padding: 0 0.15rem; cursor: pointer; font-size: inherit; line-height: inherit;
+  }
+  .tw:hover { background: #fde68a; }
+  .note { text-align: center; color: var(--muted); font-size: 0.85rem; font-weight: 700; padding: 0.2rem 0; }
+  .msg.playing .bubble { box-shadow: 0 0 0 3px #93c5fd; }
+  .msg.your-turn .bubble { box-shadow: 0 0 0 3px var(--hl-line); }
+  .msg.flash .bubble { animation: flash 1.6s ease; }
+  @keyframes flash { 0%, 60% { box-shadow: 0 0 0 4px var(--hl-line); } 100% { box-shadow: none; } }
+
+  /* 角色扮演 */
+  .prompt { color: #92400e; font-weight: 700; font-size: 0.95rem; }
+  .reveal {
+    margin-top: 0.35rem; border: 1px dashed #f59e0b; background: #fff; color: var(--gold); border-radius: 8px;
+    padding: 0.15rem 0.6rem; font-size: 0.8rem; font-weight: 800; cursor: pointer;
+  }
+  .turn-badge { display: none; font-size: 0.75rem; font-weight: 900; color: var(--gold); margin: 0 0.3rem 0.15rem; }
+  .msg.your-turn .turn-badge { display: block; }
+
+  /* 克漏字 */
+  .blank {
+    min-width: 4.2em; border: none; border-bottom: 2px solid #94a3b8; background: #f1f5f9; border-radius: 4px;
+    padding: 0 0.35rem; font-weight: 800; cursor: pointer; color: var(--primary); font-size: inherit; line-height: inherit;
+  }
+  .blank.empty { color: #94a3b8; }
+  .blank.active { background: var(--hl); border-bottom-color: var(--hl-line); }
+  .blank.ok { background: var(--ok-bg); border-bottom-color: #22c55e; color: var(--ok); cursor: default; }
+  .blank.bad { background: var(--bad-bg); border-bottom-color: #f87171; color: var(--bad); text-decoration: line-through; cursor: default; }
+  .ans { color: var(--ok); font-weight: 900; margin-left: 0.2rem; }
+  .bank-box {
+    position: sticky; bottom: 0; z-index: 15; margin-top: 0.9rem; background: rgba(255, 255, 255, 0.97);
+    border: 1.5px solid #fcd34d; border-radius: 14px; padding: 0.6rem 0.75rem; box-shadow: 0 -4px 14px rgba(15, 23, 42, 0.08);
+  }
+  .bank-title { font-size: 0.8rem; font-weight: 800; color: var(--gold); margin-bottom: 0.35rem; }
+  .bank { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .bchip {
+    border: 1.5px solid var(--border); background: #fff; border-radius: 999px; padding: 0.2rem 0.7rem;
+    font-weight: 800; font-size: 0.9rem; cursor: pointer; color: var(--ink);
+  }
+  .bchip:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+  .bchip:disabled { opacity: 0.3; cursor: default; text-decoration: line-through; }
+  .cloze-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.7rem; }
+  .big-btn {
+    border: none; background: var(--primary); color: #fff; font-weight: 900; padding: 0.65rem; border-radius: 12px; cursor: pointer;
+  }
+  .big-btn.ghost { background: #fff; color: var(--primary); border: 2px solid var(--primary); }
+  .big-btn:disabled { opacity: 0.45; cursor: default; }
+  .cloze-result { margin-top: 0.7rem; padding: 0.7rem 0.9rem; border-radius: 12px; font-weight: 800; text-align: center; }
+  .cloze-result.good { background: var(--ok-bg); color: var(--ok); }
+  .cloze-result.meh { background: var(--gold-bg); color: var(--gold); }
+
+  /* 句型、換頁 */
+  .expr { margin-top: 1.2rem; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 0.85rem 1rem; }
+  .expr h3 { font-size: 1rem; font-weight: 900; margin-bottom: 0.45rem; }
+  .expr ul { list-style: none; display: grid; gap: 0.35rem; }
+  .expr li { font-size: 0.92rem; }
+  .expr li b { color: #0f766e; margin-right: 0.4rem; }
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 1rem; }
+  .pager button { border: 1.5px solid var(--border); background: #fff; border-radius: 12px; padding: 0.6rem; font-weight: 800; cursor: pointer; color: #334155; }
+  .pager button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+  .pager button:disabled { opacity: 0.35; cursor: default; }
+
+  /* 涵蓋表 */
+  .coverage { margin-top: 2rem; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1rem 1.1rem; }
+  .coverage h2 { font-size: 1.1rem; font-weight: 900; }
+  .coverage .hint { color: var(--muted); font-size: 0.85rem; margin-bottom: 0.6rem; }
+  .cov-unit { padding: 0.55rem 0; border-top: 1px solid var(--border); }
+  .cov-title { font-size: 0.85rem; font-weight: 900; color: #334155; margin-bottom: 0.35rem; }
+  .cov-list { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  .cov { border: 1px solid var(--border); background: #f8fafc; border-radius: 8px; padding: 0.15rem 0.5rem; font-weight: 700; font-size: 0.85rem; cursor: pointer; color: var(--ink); }
+  .cov:hover { border-color: var(--primary); color: var(--primary); }
+  .cov small { color: #0d9488; font-weight: 900; margin-left: 0.3rem; }
+
+  /* 單字小卡 */
+  .sheet { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.35); z-index: 50; display: flex; align-items: flex-end; justify-content: center; }
+  .sheet[hidden] { display: none; }
+  .sheet-card {
+    background: #fff; width: 100%; max-width: 560px; border-radius: 18px 18px 0 0; padding: 1.1rem 1.2rem 1.4rem;
+    position: relative; box-shadow: 0 -8px 30px rgba(15, 23, 42, 0.2);
+  }
+  .sheet-close { position: absolute; right: 0.8rem; top: 0.6rem; border: none; background: transparent; font-size: 1.2rem; cursor: pointer; color: var(--muted); }
+  .sh-top { display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; padding-right: 2rem; }
+  .sh-en { font-size: 1.6rem; font-weight: 900; color: #1e3a8a; }
+  .sh-ipa { color: var(--muted); }
+  .sh-pos { font-size: 0.78rem; font-weight: 800; background: #f1f5f9; color: #475569; padding: 0.05rem 0.45rem; border-radius: 6px; }
+  .sh-zh { font-size: 1.1rem; font-weight: 800; color: var(--accent); margin-top: 0.2rem; }
+  .sh-usage { margin-top: 0.5rem; background: var(--gold-bg); border: 1px solid #fcd34d; color: #92400e; border-radius: 10px; padding: 0.4rem 0.7rem; font-size: 0.9rem; }
+  .sh-src { margin-top: 0.5rem; color: var(--muted); font-size: 0.85rem; }
+  .sh-actions { display: flex; gap: 0.5rem; margin-top: 0.8rem; flex-wrap: wrap; }
+  .sh-actions .ctl { text-decoration: none; }
+
+  .no-tts { background: var(--bad-bg); color: var(--bad); border-radius: 10px; padding: 0.5rem 0.8rem; font-size: 0.85rem; margin-bottom: 0.6rem; }
+  @media (max-width: 520px) {
+    header .back { position: static; display: block; margin-bottom: 0.6rem; }
+    .msg-main { max-width: 88%; }
+    .mode-btn { font-size: 0.85rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="back" href="../../index.html#202611">← 回講義列表</a>
+  <span class="tag">UNIT B</span>
+  <h1>日常情境對話・123 個單字全收錄</h1>
+  <p>12 個生活場景・本期 14 個單元的核心單字全部用上・聽對話、角色扮演、克漏字</p>
+</header>
+
+<main class="container">
+  <div class="stats" id="stats"></div>
+  <div class="toolbar"><div class="scene-chips" id="scene-chips" role="tablist" aria-label="情境"></div></div>
+  <section id="scene"></section>
+
+  <section class="coverage">
+    <h2>📋 123 字涵蓋表</h2>
+    <p class="hint">依原課單元排列，後面的 S 是出現的情境。點單字會跳到它出現的那一句。</p>
+    <div id="coverage"></div>
+  </section>
+</main>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-label="單字小卡">
+    <button class="sheet-close" id="sheet-close" aria-label="關閉">✕</button>
+    <div id="sheet-body"></div>
+  </div>
+</div>
+
+<script>
+/* ===== 資料（由產生器寫入）===== */
+const SCENES = [{"id": 1, "en": "French Toast for Breakfast", "zh": "週末早餐做法式吐司", "setting": "週六早上，莉莉照著網路上的食譜，幫全家做法式吐司。", "cast": [{"name": "Lily", "zh": "莉莉", "g": "f", "p": 1.15, "side": "r", "color": "#2563eb"}, {"name": "Mom", "zh": "媽媽", "g": "f", "p": 0.9, "side": "l", "color": "#db2777"}], "words": ["recipe", "slice", "crack", "pour", "dip", "melt", "crispy", "crunchy", "concept", "original", "proof"], "lines": [{"who": "Lily", "segs": ["Mom, I found a ", {"w": "recipe", "l": "recipe"}, " for French toast online. Can I make breakfast today?"], "zh": "媽，我在網路上找到法式吐司的食譜，今天早餐我來做好嗎？"}, {"who": "Mom", "segs": ["Sure! We have bread, eggs, and milk. How many ", {"w": "slices", "l": "slice"}, " do you need?"], "zh": "好啊！我們有麵包、蛋和牛奶。你需要幾片？"}, {"who": "Lily", "segs": ["Six. First, I ", {"w": "crack", "l": "crack"}, " three eggs into a bowl."], "zh": "六片。首先，我把三顆蛋打進碗裡。"}, {"who": "Mom", "segs": ["Then ", {"w": "pour", "l": "pour"}, " in some milk and add a little cinnamon."], "zh": "然後倒一點牛奶進去，再加一點肉桂粉。"}, {"who": "Lily", "segs": ["Next, I ", {"w": "dip", "l": "dip"}, " each piece of bread into the egg mix for a few seconds."], "zh": "接著把每片麵包放進蛋液裡浸幾秒。"}, {"who": "Mom", "segs": ["Don't leave it in too long, or it'll get soggy. Now ", {"w": "melt", "l": "melt"}, " some butter in the pan."], "zh": "別泡太久，不然會變得濕軟。現在在平底鍋裡把奶油融化。"}, {"who": "Lily", "segs": ["Look! The outside is getting golden and ", {"w": "crispy", "l": "crispy"}, "."], "zh": "你看！外層變得金黃酥脆了。"}, {"who": "Mom", "segs": ["Nice. Some people add ", {"w": "crunchy", "l": "crunchy"}, " nuts on top, too."], "zh": "不錯。有些人還會在上面加脆脆的堅果。"}, {"who": "Lily", "segs": ["Did you know French toast is a really old ", {"w": "concept", "l": "concept"}, "? People used it to save stale bread."], "zh": "你知道法式吐司是很古老的點子嗎？以前的人用它來救回不新鮮的麵包。"}, {"who": "Mom", "segs": ["I had no idea. So this is a modern version, and the ", {"w": "original", "l": "original"}, " was a way to avoid wasting food?"], "zh": "我都不知道。所以這是現代版，而最早的原版是為了不浪費食物？"}, {"who": "Lily", "segs": ["Exactly. Here, try one. Tell me honestly."], "zh": "沒錯。來，吃一片，老實告訴我。"}, {"who": "Mom", "segs": ["This is delicious! Look, my plate is already empty. That's ", {"w": "proof", "l": "proof"}, " enough."], "zh": "好好吃！你看，我的盤子已經空了，這就是最好的證明。"}, {"who": "Lily", "segs": ["Yay! Then I'll make breakfast again next Saturday."], "zh": "耶！那我下週六再做早餐。"}], "expr": [["..., or it'll get soggy.", "……不然會變得濕軟。or 在祈使句後表示「否則」"], ["Did you know ...?", "你知道……嗎？分享冷知識的開頭"], ["Tell me honestly.", "老實告訴我"], ["That's proof enough.", "這就足以證明了"]], "usage": {"crack": "打（蛋）", "original": "這裡是名詞「原版、原作」"}}, {"id": 2, "en": "After the Big Game", "zh": "籃球賽後的關心與讚美", "setting": "班際籃球賽結束，莉莉到場邊找剛跌倒受傷的傑森。", "cast": [{"name": "Lily", "zh": "莉莉", "g": "f", "p": 1.15, "side": "r", "color": "#2563eb"}, {"name": "Jason", "zh": "傑森", "g": "m", "p": 0.95, "side": "l", "color": "#ea580c"}, {"name": "Coach", "zh": "教練", "g": "m", "p": 0.75, "side": "l", "color": "#15803d"}], "words": ["defense", "injury", "dirt", "substance", "damp", "infection", "otherwise", "haircut", "suit", "admire", "absolutely"], "lines": [{"who": "Lily", "segs": ["Jason, great game! Your ", {"w": "defense", "l": "defense"}, " was amazing in the last quarter."], "zh": "傑森，打得好！你最後一節的防守太厲害了。"}, {"who": "Jason", "segs": ["Thanks! But I fell and hurt my knee."], "zh": "謝謝！不過我跌倒傷到膝蓋了。"}, {"who": "Coach", "segs": ["Let me see that ", {"w": "injury", "l": "injury"}, ". Hmm, it's just a scrape."], "zh": "讓我看看你的傷。嗯，只是擦傷。"}, {"who": "Coach", "segs": ["There's some ", {"w": "dirt", "l": "dirt"}, " in it, so let's clean it with water first."], "zh": "傷口裡有些髒東西，我們先用水清洗。"}, {"who": "Jason", "segs": ["Should I put the cream from my bag on it?"], "zh": "我該擦包包裡那條藥膏嗎？"}, {"who": "Coach", "segs": ["Don't put any unknown ", {"w": "substance", "l": "substance"}, " on an open wound. Use this clean bandage instead."], "zh": "不要在開放性傷口上塗不明物質，改用這個乾淨的繃帶。"}, {"who": "Coach", "segs": ["And keep it dry. A ", {"w": "damp", "l": "damp"}, " bandage can lead to an ", {"w": "infection", "l": "infection"}, "."], "zh": "還有要保持乾燥，濕濕的繃帶可能會導致感染。"}, {"who": "Jason", "segs": ["Got it. I'll change it tonight."], "zh": "了解，我今晚會換。"}, {"who": "Coach", "segs": ["Good. Rest for a few days; ", {"w": "otherwise", "l": "otherwise"}, ", it won't heal properly."], "zh": "很好。休息幾天，否則它不會好好癒合。"}, {"who": "Lily", "segs": ["By the way, I love your new ", {"w": "haircut", "l": "haircut"}, "! The short style really ", {"w": "suits", "l": "suit"}, " you."], "zh": "對了，我好喜歡你的新髮型！短髮真的很適合你。"}, {"who": "Jason", "segs": ["Really? My sister said I look like a little kid."], "zh": "真的嗎？我姊說我看起來像小朋友。"}, {"who": "Lily", "segs": ["No way. You look great. And I really ", {"w": "admire", "l": "admire"}, " how you kept playing after you fell."], "zh": "才不會，你看起來很棒。而且我真的很佩服你跌倒後還繼續打。"}, {"who": "Jason", "segs": ["Thanks. So, did we play well enough to make the finals?"], "zh": "謝謝。所以，我們打得夠好，可以進決賽嗎？"}, {"who": "Lily", "segs": [{"w": "Absolutely", "l": "absolutely"}, "! See you on Friday!"], "zh": "那當然！星期五見！"}], "expr": [["Great game!", "打得好！賽後稱讚"], ["lead to N.", "導致……"], ["It really suits you.", "這真的很適合你"], ["No way.", "才不會／怎麼可能"]], "usage": {"suit": "動詞「適合（某人）」", "absolutely": "口語回答「當然、一點也沒錯」"}}, {"id": 3, "en": "Science Class: Surviving the Cold", "zh": "生物課：動物怎麼過冬", "setting": "寒流來襲，生物老師在課堂上介紹動物怎麼撐過嚴冬。", "cast": [{"name": "Lily", "zh": "莉莉", "g": "f", "p": 1.15, "side": "r", "color": "#2563eb"}, {"name": "Jason", "zh": "傑森", "g": "m", "p": 0.95, "side": "l", "color": "#ea580c"}, {"name": "Teacher", "zh": "老師", "g": "f", "p": 1.0, "side": "l", "color": "#9333ea"}], "words": ["freezing", "fatal", "creature", "oxygen", "vessel", "chemistry", "physical", "paw", "sink", "adapt", "protective"], "lines": [{"who": "Jason", "segs": ["It's ", {"w": "freezing", "l": "freezing"}, " today. My hands are numb!"], "zh": "今天冷死了，我的手都凍麻了！"}, {"who": "Teacher", "segs": ["Then today's topic is perfect: how animals survive the cold."], "zh": "那今天的主題剛剛好：動物怎麼撐過寒冷。"}, {"who": "Teacher", "segs": ["For most animals, ice inside the body can be ", {"w": "fatal", "l": "fatal"}, "."], "zh": "對大多數動物來說，體內結冰可能是致命的。"}, {"who": "Lily", "segs": ["But I read about a frog that freezes in winter and wakes up in spring!"], "zh": "可是我讀過有一種青蛙冬天會結凍，春天又醒過來！"}, {"who": "Teacher", "segs": ["Yes, the wood frog. It's an amazing ", {"w": "creature", "l": "creature"}, ". Its heart even stops beating."], "zh": "對，北美林蛙，牠是很神奇的生物，連心臟都會停止跳動。"}, {"who": "Jason", "segs": ["How does it live without ", {"w": "oxygen", "l": "oxygen"}, "?"], "zh": "牠沒有氧氣怎麼活？"}, {"who": "Teacher", "segs": ["Its body almost shuts down. Sugar works like antifreeze, so ice doesn't break its blood ", {"w": "vessels", "l": "vessel"}, "."], "zh": "牠的身體幾乎停止運作。糖就像防凍劑，所以冰不會撐破牠的血管。"}, {"who": "Lily", "segs": ["So it's all about body ", {"w": "chemistry", "l": "chemistry"}, "!"], "zh": "所以全都跟身體的化學作用有關！"}, {"who": "Teacher", "segs": ["Right. Other animals use ", {"w": "physical", "l": "physical"}, " changes instead. The Arctic fox grows thick fur."], "zh": "沒錯。其他動物則靠身體上的改變，像北極狐會長出厚厚的毛。"}, {"who": "Jason", "segs": ["And the lynx has really big ", {"w": "paws", "l": "paw"}, ", right?"], "zh": "而且猞猁的腳掌很大，對吧？"}, {"who": "Teacher", "segs": ["Exactly. They work like snowshoes, so it doesn't ", {"w": "sink", "l": "sink"}, " into deep snow."], "zh": "沒錯，牠的腳掌就像雪鞋，所以不會陷進深雪裡。"}, {"who": "Lily", "segs": ["Animals really know how to ", {"w": "adapt", "l": "adapt"}, " to their environment."], "zh": "動物真的很懂得適應環境。"}, {"who": "Teacher", "segs": ["They do. For us humans, the best ", {"w": "protective", "l": "protective"}, " layer is a warm coat. So zip up!"], "zh": "牠們真的很會。至於我們人類，最好的保護層就是一件暖外套，所以把拉鍊拉上吧！"}, {"who": "Jason", "segs": ["Good idea. I'm zipping up right now!"], "zh": "好主意，我現在就拉上！"}], "expr": [["My hands are numb.", "我的手凍麻了"], ["shut down", "停止運作；關機"], ["work like N.", "作用就像……"], ["zip up", "拉上拉鍊"]], "usage": {"vessel": "blood vessel 血管", "sink": "動詞「下陷」，sink into N."}}, {"id": 4, "en": "A Visit to the Aviation Museum", "zh": "航空博物館參觀日", "setting": "週末，莉莉的爸爸帶莉莉和傑森去航空博物館，看萊特兄弟的飛機。", "cast": [{"name": "Lily", "zh": "莉莉", "g": "f", "p": 1.15, "side": "r", "color": "#2563eb"}, {"name": "Jason", "zh": "傑森", "g": "m", "p": 0.95, "side": "l", "color": "#ea580c"}, {"name": "Dad", "zh": "爸爸", "g": "m", "p": 0.75, "side": "l", "color": "#b45309"}], "words": ["aircraft", "mechanic", "experiment", "inaccurate", "effective", "twist", "roar", "spin", "device"], "lines": [{"who": "Jason", "segs": ["Look, it's a copy of the Wright brothers' first ", {"w": "aircraft", "l": "aircraft"}, "!"], "zh": "你看，是萊特兄弟第一架飛機的複製品！"}, {"who": "Lily", "segs": ["It looks so light. Is it made of wood and cloth?"], "zh": "看起來好輕，是用木頭和布做的嗎？"}, {"who": "Dad", "segs": ["Yes. Before they became inventors, the brothers worked as bike ", {"w": "mechanics", "l": "mechanic"}, "."], "zh": "是的。在成為發明家之前，兩兄弟是腳踏車技師。"}, {"who": "Jason", "segs": ["How did they learn to control it in the air?"], "zh": "他們怎麼學會在空中操控飛機的？"}, {"who": "Dad", "segs": ["They did hundreds of ", {"w": "experiments", "l": "experiment"}, " with gliders and kites."], "zh": "他們用滑翔機和風箏做了好幾百次實驗。"}, {"who": "Lily", "segs": ["I read that the old data about wings was ", {"w": "inaccurate", "l": "inaccurate"}, "."], "zh": "我讀到以前關於機翼的數據不準確。"}, {"who": "Dad", "segs": ["Right, so they built their own wind tunnel. It was simple but ", {"w": "effective", "l": "effective"}, "."], "zh": "對，所以他們自己蓋了風洞，簡單但很有效。"}, {"who": "Jason", "segs": ["And they ", {"w": "twisted", "l": "twist"}, " the wings to turn, just like a bird."], "zh": "而且他們扭轉機翼來轉彎，就像鳥一樣。"}, {"who": "Dad", "segs": ["Watch this video. When the engine starts, it ", {"w": "roars", "l": "roar"}, " loudly."], "zh": "看這段影片，引擎發動時會發出很大的轟鳴聲。"}, {"who": "Lily", "segs": ["And look how fast the propellers ", {"w": "spin", "l": "spin"}, "!"], "zh": "你看螺旋槳轉得好快！"}, {"who": "Jason", "segs": ["Their first flight only lasted 12 seconds, right?"], "zh": "他們第一次飛行只持續了十二秒，對吧？"}, {"who": "Dad", "segs": ["Yes, but it changed the world. Now try this ", {"w": "device", "l": "device"}, ". You can fly the plane yourself!"], "zh": "對，但它改變了世界。現在試試這個裝置，你們可以自己開飛機！"}, {"who": "Jason", "segs": ["Twelve seconds? I bet I can beat that!"], "zh": "十二秒？我打賭我能打破這個紀錄！"}], "expr": [["It looks so light.", "看起來好輕"], ["work as N.", "從事……的工作"], ["simple but effective", "簡單但有效"], ["I bet I can beat that!", "我打賭我能打破那個紀錄！"]], "usage": {"twist": "扭轉（機翼）"}}, {"id": 5, "en": "Rehearsing the School Play", "zh": "英文話劇排練", "setting": "英文話劇社要演《柏修斯與梅杜莎》，傑森演柏修斯，莉莉演梅杜莎。", "cast": [{"name": "Lily", "zh": "莉莉", "g": "f", "p": 1.15, "side": "r", "color": "#2563eb"}, {"name": "Jason", "zh": "傑森", "g": "m", "p": 0.95, "side": "l", "color": "#ea580c"}, {"name": "Director", "zh": "導演", "g": "m", "p": 0.85, "side": "l", "color": "#4f46e5"}], "words": ["creep", "wicked", "furious", "gaze", "shiny", "swift", "sacrifice", "pregnant", "warn", "transform"], "lines": [{"who": "Director", "segs": ["OK, everyone. Today we're practicing the cave scene. Jason, you're Perseus."], "zh": "好，各位，今天排練洞穴那一幕。傑森，你是柏修斯。"}, {"who": "Jason", "segs": ["Got it. Should I just walk in?"], "zh": "了解。我直接走進去就好嗎？"}, {"who": "Director", "segs": ["No. Medusa is sleeping, so you ", {"w": "creep", "l": "creep"}, " in very quietly."], "zh": "不，梅杜莎在睡覺，所以你要躡手躡腳、非常安靜地進去。"}, {"who": "Lily", "segs": ["And I'm the ", {"w": "wicked", "l": "wicked"}, " monster with snakes for hair. Ha!"], "zh": "而我是頭上長蛇的邪惡怪物，哈！"}, {"who": "Director", "segs": ["Lily, when you wake up, look ", {"w": "furious", "l": "furious"}, ". Show us your anger!"], "zh": "莉莉，你醒來的時候要看起來暴怒，把你的憤怒演出來！"}, {"who": "Jason", "segs": ["Remember, I can't look at her directly. Her ", {"w": "gaze", "l": "gaze"}, " turns people into stone."], "zh": "記住，我不能直視她，她的目光會把人變成石頭。"}, {"who": "Lily", "segs": ["So you use your ", {"w": "shiny", "l": "shiny"}, " shield as a mirror, right?"], "zh": "所以你用你閃亮的盾牌當鏡子，對吧？"}, {"who": "Director", "segs": ["Yes. Then one ", {"w": "swift", "l": "swift"}, " move with the sword, and it's over."], "zh": "對，然後揮劍一個迅速的動作，就結束了。"}, {"who": "Director", "segs": ["Later, Perseus saves Princess Andromeda. She's chained to a rock as a ", {"w": "sacrifice", "l": "sacrifice"}, " to a sea monster."], "zh": "之後柏修斯會救出安卓美達公主，她被鎖在岩石上，要獻祭給海怪。"}, {"who": "Jason", "segs": ["Who's playing the princess? Ms. Chen?"], "zh": "誰演公主？陳老師嗎？"}, {"who": "Lily", "segs": ["Ms. Chen can't be on stage this year. She's ", {"w": "pregnant", "l": "pregnant"}, ", so she'll help with the lights."], "zh": "陳老師今年不能上台，她懷孕了，所以她會幫忙燈光。"}, {"who": "Director", "segs": ["I must ", {"w": "warn", "l": "warn"}, " you both: the costumes are heavy. Practice in them every day."], "zh": "我得先提醒你們兩個：戲服很重，每天都要穿著練習。"}, {"who": "Lily", "segs": ["No problem. With makeup and snakes, I'll be totally ", {"w": "transformed", "l": "transform"}, "!"], "zh": "沒問題。化好妝、戴上蛇，我會整個大變身！"}, {"who": "Jason", "segs": ["Just don't look at me during the show, OK?"], "zh": "只是演出時別看我，好嗎？"}, {"who": "Director", "segs": ["Ha! Let's start from the top."], "zh": "哈！我們從頭開始。"}], "expr": [["Should I just ...?", "我直接……就好嗎？"], ["turn sb into stone", "把某人變成石頭"], ["I must warn you ...", "我得先提醒你……"], ["Let's start from the top.", "我們從頭開始（排練用語）"]], "usage": {"creep": "動詞「躡手躡腳地走」，三態 creep–crept–crept", "sacrifice": "名詞「祭品」，as a sacrifice to N. 作為獻給……的祭品"}}, {"id": 6, "en": "A Night at a Small Concert", "zh": "小型演唱會之夜", "setting": "莉莉和好友艾瑪去看一位創作歌手的小型演唱會。", "cast": [{"name": "Lily", "zh": "莉莉", "g": "f", "p": 1.15, "side": "r", "color": "#2563eb"}, {"name": "Emma", "zh": "艾瑪", "g": "f", "p": 1.0, "side": "l", "color": "#c026d3"}], "words": ["venue", "intimate", "stage", "private", "ordinary", "relationship", "audience", "energetic", "powerful"], "lines": [{"who": "Emma", "segs": ["I can't believe we got tickets! This ", {"w": "venue", "l": "venue"}, " only holds about 800 people."], "zh": "不敢相信我們搶到票了！這個場地只能容納大約八百人。"}, {"who": "Lily", "segs": ["I love small shows. They feel more ", {"w": "intimate", "l": "intimate"}, " than big stadium concerts."], "zh": "我喜歡小型演出，感覺比大型體育場演唱會更親密。"}, {"who": "Emma", "segs": ["Look, she's walking onto the ", {"w": "stage", "l": "stage"}, "!"], "zh": "你看，她走上舞台了！"}, {"who": "Lily", "segs": ["Her songs sound like pages from her ", {"w": "private", "l": "private"}, " diary."], "zh": "她的歌聽起來就像她私人日記裡的內頁。"}, {"who": "Emma", "segs": ["Right. She writes about ", {"w": "ordinary", "l": "ordinary"}, " things, like waiting for a text."], "zh": "對啊，她寫的都是平凡的小事，像是等一則訊息。"}, {"who": "Lily", "segs": ["And about her ", {"w": "relationships", "l": "relationship"}, " with friends and family, too."], "zh": "也寫她和朋友、家人之間的關係。"}, {"who": "Emma", "segs": ["That's why the ", {"w": "audience", "l": "audience"}, " sings along to every word."], "zh": "所以觀眾每一句都會跟著唱。"}, {"who": "Lily", "segs": ["Wow, this new song is so fast and ", {"w": "energetic", "l": "energetic"}, ". Everyone's jumping!"], "zh": "哇，這首新歌好快、好有活力，大家都在跳！"}, {"who": "Emma", "segs": ["She said she wanted a fuller sound on this album."], "zh": "她說這張專輯想要更飽滿的聲音。"}, {"who": "Lily", "segs": ["Her voice is soft, but the message is really ", {"w": "powerful", "l": "powerful"}, "."], "zh": "她的聲音很輕柔，但傳達的訊息真的很有力量。"}, {"who": "Emma", "segs": ["I'm going to listen to this album all week."], "zh": "我這週要整個禮拜都聽這張專輯。"}, {"who": "Lily", "segs": ["Me too. Let's buy a T-shirt before we leave!"], "zh": "我也是。走之前去買件 T 恤吧！"}], "expr": [["I can't believe ...!", "真不敢相信……！"], ["sing along (to N.)", "跟著（歌）一起唱"], ["That's why ...", "這就是為什麼……"], ["Me too.", "我也是"]], "usage": {"private": "「私人的、不公開的」"}}, {"id": 7, "en": "Food Drive for the Holidays", "zh": "歲末愛心物資募集", "setting": "學校舉辦歲末愛心物資募集，莉莉和傑森負責整理捐贈的食物。", "cast": [{"name": "Lily", "zh": "莉莉", "g": "f", "p": 1.15, "side": "r", "color": "#2563eb"}, {"name": "Jason", "zh": "傑森", "g": "m", "p": 0.95, "side": "l", "color": "#ea580c"}, {"name": "Teacher", "zh": "老師", "g": "f", "p": 1.0, "side": "l", "color": "#9333ea"}], "words": ["charity", "sack", "generosity", "rotten", "spoil", "barrel", "associate", "feast", "fortunate", "eagerly"], "lines": [{"who": "Teacher", "segs": ["Thank you both for helping. This food goes to a local ", {"w": "charity", "l": "charity"}, " for families in need."], "zh": "謝謝你們兩位來幫忙。這些食物會送到當地幫助弱勢家庭的慈善團體。"}, {"who": "Lily", "segs": ["Students brought so much! This ", {"w": "sack", "l": "sack"}, " alone is full of rice."], "zh": "同學帶了好多東西！光是這一大袋就裝滿了米。"}, {"who": "Jason", "segs": ["I'm really surprised by everyone's ", {"w": "generosity", "l": "generosity"}, "."], "zh": "大家的慷慨真的讓我很驚訝。"}, {"who": "Teacher", "segs": ["Please check the fruit first. Throw out anything ", {"w": "rotten", "l": "rotten"}, "."], "zh": "請先檢查水果，任何爛掉的都丟掉。"}, {"who": "Jason", "segs": ["Found a bad apple. My grandma says one bad apple can ", {"w": "spoil", "l": "spoil"}, " the whole ", {"w": "barrel", "l": "barrel"}, "."], "zh": "找到一顆壞蘋果。我奶奶說一顆壞蘋果會壞了一整桶。"}, {"who": "Lily", "segs": ["Ha! That's true for fruit and for people."], "zh": "哈！水果跟人都一樣。"}, {"who": "Teacher", "segs": ["Many people ", {"w": "associate", "l": "associate"}, " the holidays with gifts, but they're also about sharing."], "zh": "很多人把節日跟禮物聯想在一起，但節日也是關於分享。"}, {"who": "Lily", "segs": ["Some families can't even afford a holiday ", {"w": "feast", "l": "feast"}, "."], "zh": "有些家庭連一頓節日大餐都負擔不起。"}, {"who": "Jason", "segs": ["We're really ", {"w": "fortunate", "l": "fortunate"}, ". We never worry about our next meal."], "zh": "我們真的很幸運，從來不用擔心下一餐。"}, {"who": "Teacher", "segs": ["That's why this work matters. The kids at the center are waiting ", {"w": "eagerly", "l": "eagerly"}, " for these boxes."], "zh": "這就是這件事重要的原因。中心的孩子們正熱切地等著這些箱子。"}, {"who": "Lily", "segs": ["Then let's pack faster! Jason, pass me that tape."], "zh": "那我們打包快一點！傑森，把膠帶遞給我。"}, {"who": "Jason", "segs": ["Here you go. Let's finish before lunch."], "zh": "給你。我們在午餐前做完吧。"}], "expr": [["families in need", "需要幫助的家庭"], ["throw out", "丟掉"], ["can't afford N.", "負擔不起……"], ["Here you go.", "給你（遞東西時說）"]], "usage": {"associate": "associate A with B 把 A 和 B 聯想在一起", "feast": "這裡指「盛宴、大餐」"}}, {"id": 8, "en": "A Winter Night at the Christmas Market", "zh": "聖誕市集之夜", "setting": "期末考後，莉莉和傑森去逛市區的聖誕市集。", "cast": [{"name": "Lily", "zh": "莉莉", "g": "f", "p": 1.15, "side": "r", "color": "#2563eb"}, {"name": "Jason", "zh": "傑森", "g": "m", "p": 0.95, "side": "l", "color": "#ea580c"}], "words": ["neighborhood", "colorful", "attraction", "decoration", "cheerful", "throughout", "celebration", "lively", "entertain", "capital", "plenty"], "lines": [{"who": "Jason", "segs": ["Wow, this ", {"w": "neighborhood", "l": "neighborhood"}, " looks totally different at night."], "zh": "哇，這一帶晚上看起來完全不一樣。"}, {"who": "Lily", "segs": ["The whole street is full of ", {"w": "colorful", "l": "colorful"}, " lights. It's so pretty!"], "zh": "整條街都是繽紛的燈，好漂亮！"}, {"who": "Jason", "segs": ["That giant Christmas tree is the main ", {"w": "attraction", "l": "attraction"}, ". Let's take a photo there."], "zh": "那棵巨大的聖誕樹是主要景點，我們去那裡拍照吧。"}, {"who": "Lily", "segs": ["Look at the ", {"w": "decorations", "l": "decoration"}, " on it: stars, bells, and tiny snowmen."], "zh": "你看樹上的裝飾：有星星、鈴鐺，還有小雪人。"}, {"who": "Jason", "segs": ["And listen to that ", {"w": "cheerful", "l": "cheerful"}, " music. I feel happy already."], "zh": "還有你聽那首歡樂的音樂，我已經開心起來了。"}, {"who": "Lily", "segs": ["The market is open ", {"w": "throughout", "l": "throughout"}, " December, right?"], "zh": "市集整個十二月都有開，對吧？"}, {"who": "Jason", "segs": ["Yes, every night until New Year's Day. The ", {"w": "celebration", "l": "celebration"}, " goes on for a month."], "zh": "對，每晚都開到元旦，慶祝活動持續一整個月。"}, {"who": "Lily", "segs": ["No wonder it's so ", {"w": "lively", "l": "lively"}, ". There are people everywhere!"], "zh": "難怪這麼熱鬧，到處都是人！"}, {"who": "Jason", "segs": ["Look, a magician is ", {"w": "entertaining", "l": "entertain"}, " the kids over there."], "zh": "你看，那邊有個魔術師在逗小朋友開心。"}, {"who": "Lily", "segs": ["Have you heard of Strasbourg? People call it the ", {"w": "capital", "l": "capital"}, " of Christmas."], "zh": "你聽過史特拉斯堡嗎？大家叫它聖誕之都。"}, {"who": "Jason", "segs": ["I'd love to go someday. For now, this is good enough."], "zh": "我希望有一天能去。現在先這樣就很好了。"}, {"who": "Lily", "segs": ["There are ", {"w": "plenty", "l": "plenty"}, " of food stalls, too. Let's get some hot chocolate!"], "zh": "這裡也有很多小吃攤，我們去買杯熱可可吧！"}, {"who": "Jason", "segs": ["And waffles! My treat tonight."], "zh": "還有鬆餅！今晚我請客。"}], "expr": [["I feel happy already.", "我已經開心起來了"], ["No wonder ...", "難怪……"], ["Have you heard of ...?", "你聽過……嗎？"], ["My treat.", "我請客"]], "usage": {"capital": "這裡指「（某活動的）中心」", "plenty": "plenty of + 複數名詞"}}, {"id": 9, "en": "Christmas Eve Stories", "zh": "平安夜的冬日傳說", "setting": "平安夜，莉莉一家圍在餐桌邊，聊起各國的冬日傳說。", "cast": [{"name": "Lily", "zh": "莉莉", "g": "f", "p": 1.15, "side": "r", "color": "#2563eb"}, {"name": "Dad", "zh": "爸爸", "g": "m", "p": 0.75, "side": "l", "color": "#b45309"}, {"name": "Mom", "zh": "媽媽", "g": "f", "p": 0.9, "side": "l", "color": "#db2777"}], "words": ["frighten", "obedient", "naughty", "coal", "tease", "playful", "frost", "staff", "nickname", "idiom"], "lines": [{"who": "Dad", "segs": ["Lily, did you know Santa isn't the only winter legend?"], "zh": "莉莉，你知道聖誕老人不是唯一的冬日傳說嗎？"}, {"who": "Lily", "segs": ["Really? Who else is there?"], "zh": "真的嗎？還有誰？"}, {"who": "Dad", "segs": ["In Austria, there's Krampus. He ", {"w": "frightens", "l": "frighten"}, " children who behave badly."], "zh": "在奧地利有坎卜斯，他會嚇唬不乖的小孩。"}, {"who": "Mom", "segs": ["And in Italy, a kind witch named La Befana brings gifts to ", {"w": "obedient", "l": "obedient"}, " kids."], "zh": "而在義大利，一個叫貝法娜的好心女巫會送禮物給聽話的小孩。"}, {"who": "Lily", "segs": ["What about ", {"w": "naughty", "l": "naughty"}, " kids?"], "zh": "那頑皮的小孩呢？"}, {"who": "Dad", "segs": ["They get a lump of ", {"w": "coal", "l": "coal"}, " instead. Like you, maybe?"], "zh": "他們會拿到一塊煤炭。也許就像你？"}, {"who": "Lily", "segs": ["Dad, stop ", {"w": "teasing", "l": "tease"}, " me! I've been good all year."], "zh": "爸，別取笑我了！我整年都很乖。"}, {"who": "Mom", "segs": ["He's just being ", {"w": "playful", "l": "playful"}, ". Don't take it seriously."], "zh": "他只是在逗你啦，別當真。"}, {"who": "Dad", "segs": ["In Russia, there's Grandfather ", {"w": "Frost", "l": "frost"}, ". He carries a magic ", {"w": "staff", "l": "staff"}, "."], "zh": "在俄羅斯有嚴寒老人，他手上拿著一根魔法權杖。"}, {"who": "Lily", "segs": ["That sounds like a cute ", {"w": "nickname", "l": "nickname"}, " for Grandpa!"], "zh": "聽起來很適合當爺爺的可愛綽號！"}, {"who": "Mom", "segs": ["Speaking of names, did you learn any fun ", {"w": "idioms", "l": "idiom"}, " at school this week?"], "zh": "說到名字，你這週在學校有學到什麼有趣的慣用語嗎？"}, {"who": "Lily", "segs": ["Yes! \"The apple of my eye.\" It means someone you love very much."], "zh": "有！「the apple of my eye」，意思是你非常疼愛的人。"}, {"who": "Dad", "segs": ["Then you're the apple of our eye. Merry Christmas, Lily!"], "zh": "那你就是我們的掌上明珠。聖誕快樂，莉莉！"}], "expr": [["Who else is there?", "還有誰？"], ["behave badly", "表現不好、不乖"], ["Don't take it seriously.", "別當真"], ["Speaking of ...", "說到……"]], "usage": {"frost": "Grandfather Frost 嚴寒老人；frost 本義是「霜」", "staff": "這裡指「手杖、權杖」，不是「員工」"}}, {"id": 10, "en": "Boxing Day Bargain Hunt", "zh": "節禮日搶便宜", "setting": "12 月 26 日，莉莉和傑森一早到百貨公司搶年末特價。", "cast": [{"name": "Lily", "zh": "莉莉", "g": "f", "p": 1.15, "side": "r", "color": "#2563eb"}, {"name": "Jason", "zh": "傑森", "g": "m", "p": 0.95, "side": "l", "color": "#ea580c"}, {"name": "Clerk", "zh": "店員", "g": "m", "p": 0.8, "side": "l", "color": "#0d9488"}], "words": ["bargain", "routine", "campaign", "rush", "despite", "electronics", "guarantee", "grab", "clothing", "stretch"], "lines": [{"who": "Jason", "segs": ["It's only 9 a.m., but look at the line! Everyone wants a ", {"w": "bargain", "l": "bargain"}, "."], "zh": "才早上九點，看那排隊人潮！大家都想撿便宜。"}, {"who": "Lily", "segs": ["Shopping on December 26th is part of my aunt's yearly ", {"w": "routine", "l": "routine"}, ". She's somewhere in that line."], "zh": "12 月 26 日購物是我阿姨每年的固定行程，她就在那排隊伍裡。"}, {"who": "Clerk", "segs": ["Good morning! Our winter sale ", {"w": "campaign", "l": "campaign"}, " starts now. Please don't push."], "zh": "早安！冬季特賣活動現在開始，請不要推擠。"}, {"who": "Jason", "segs": ["Here we go! People are ", {"w": "rushing", "l": "rush"}, " inside."], "zh": "開始了！大家都衝進去了。"}, {"who": "Lily", "segs": [{"w": "Despite", "l": "despite"}, " the crowd, I want to check out the ", {"w": "electronics", "l": "electronics"}, " floor first."], "zh": "雖然人很多，我還是想先去電子產品樓層看看。"}, {"who": "Jason", "segs": ["I need new headphones. Wow, these are 50% off!"], "zh": "我需要新耳機。哇，這副打五折！"}, {"who": "Clerk", "segs": ["They're a great deal, and we ", {"w": "guarantee", "l": "guarantee"}, " they'll work for two years."], "zh": "這很划算，而且我們保證兩年內都能正常使用。"}, {"who": "Jason", "segs": ["Then I'll ", {"w": "grab", "l": "grab"}, " a pair before they're gone!"], "zh": "那我趁還沒賣完趕快搶一副！"}, {"who": "Lily", "segs": ["I'm heading to the ", {"w": "clothing", "l": "clothing"}, " section. I need a warm coat."], "zh": "我要去服飾區，我需要一件保暖外套。"}, {"who": "Clerk", "segs": ["Good idea. All coats are 40% off today."], "zh": "好主意，今天所有外套都打六折。"}, {"who": "Jason", "segs": ["How long does the sale last?"], "zh": "特賣會持續多久？"}, {"who": "Clerk", "segs": ["It ", {"w": "stretches", "l": "stretch"}, " on until New Year's Eve."], "zh": "一路持續到跨年夜。"}, {"who": "Lily", "segs": ["Great. Then I'll come back next week with my mom."], "zh": "太好了，那我下週再跟我媽一起來。"}], "expr": [["Here we go!", "開始了！"], ["50% off", "打五折（off 後面是「減掉」的百分比）"], ["It's a great deal.", "很划算"], ["before they're gone", "在賣完之前"]], "usage": {"stretch": "這裡指時間「延續」，stretch on until... 一直持續到……", "despite": "介系詞，後接名詞"}}, {"id": 11, "en": "Flight Canceled!", "zh": "寒假出國，航班取消了！", "setting": "寒假第一天，莉莉一家要飛日本，卻在機場碰上壞天氣。", "cast": [{"name": "Lily", "zh": "莉莉", "g": "f", "p": 1.15, "side": "r", "color": "#2563eb"}, {"name": "Dad", "zh": "爸爸", "g": "m", "p": 0.75, "side": "l", "color": "#b45309"}, {"name": "Staff", "zh": "工作人員", "g": "m", "p": 0.85, "side": "l", "color": "#475569"}], "words": ["flight", "delay", "severe", "cancel", "long", "foreign", "rearrange", "postpone", "stay", "accommodation", "transportation"], "lines": [{"who": "Dad", "segs": ["Lily, check the board. Is our ", {"w": "flight", "l": "flight"}, " to Sapporo on time?"], "zh": "莉莉，看一下看板，我們飛札幌的班機準時嗎？"}, {"who": "Lily", "segs": ["It says there's a two-hour ", {"w": "delay", "l": "delay"}, ". Oh no."], "zh": "上面寫延誤兩小時。喔不。"}, {"who": "Staff", "segs": ["Sorry, everyone. Because of ", {"w": "severe", "l": "severe"}, " snowstorms in Hokkaido, the airport there has closed."], "zh": "各位旅客很抱歉，北海道遭遇嚴重暴風雪，當地機場已經關閉。"}, {"who": "Dad", "segs": ["Does that mean we can't take off today?"], "zh": "那表示我們今天無法起飛了嗎？"}, {"who": "Staff", "segs": ["I'm afraid so. The airline has ", {"w": "canceled", "l": "cancel"}, " all trips there today."], "zh": "恐怕是的，航空公司已經取消今天所有飛往那裡的航程。"}, {"who": "Lily", "segs": ["But I've ", {"w": "longed", "l": "long"}, " to see real snow in a ", {"w": "foreign", "l": "foreign"}, " country for years!"], "zh": "可是我好幾年來一直渴望在國外看到真正的雪！"}, {"who": "Dad", "segs": ["I know, sweetie. Now we have to ", {"w": "rearrange", "l": "rearrange"}, " our whole trip."], "zh": "我知道，寶貝。現在我們得重新安排整趟旅程。"}, {"who": "Staff", "segs": ["You can ", {"w": "postpone", "l": "postpone"}, " your trip to next week at no extra cost."], "zh": "您可以免費把行程延到下週。"}, {"who": "Dad", "segs": ["That helps. But what about our hotel ", {"w": "stay", "l": "stay"}, "? We booked four nights."], "zh": "這有幫助。但我們的飯店住宿怎麼辦？我們訂了四晚。"}, {"who": "Staff", "segs": ["The airline will help you change your ", {"w": "accommodation", "l": "accommodation"}, " and ", {"w": "transportation", "l": "transportation"}, " from the airport."], "zh": "航空公司會協助您更改住宿和機場接駁交通。"}, {"who": "Lily", "segs": ["OK. So what do we do this week?"], "zh": "好吧，那這週我們要做什麼？"}, {"who": "Dad", "segs": ["How about a short trip in Taiwan? I've always wanted to visit Hualien."], "zh": "在台灣來趟短程旅行怎麼樣？我一直想去花蓮。"}, {"who": "Lily", "segs": ["Deal! At least the mountains there won't close."], "zh": "一言為定！至少那裡的山不會關閉。"}], "expr": [["I'm afraid so.", "恐怕是這樣。委婉說出壞消息"], ["at no extra cost", "不另外收費"], ["How about ...?", "……怎麼樣？提出建議"], ["Deal!", "一言為定！"]], "usage": {"long": "這裡是動詞「渴望」，long to V.", "stay": "名詞「停留、住宿期間」，hotel stay 飯店住宿"}}, {"id": 12, "en": "A Day Trip to Taroko", "zh": "太魯閣一日遊", "setting": "改變計畫後，莉莉一家跟著導覽員走進太魯閣國家公園。", "cast": [{"name": "Lily", "zh": "莉莉", "g": "f", "p": 1.15, "side": "r", "color": "#2563eb"}, {"name": "Guide", "zh": "導覽員", "g": "f", "p": 0.95, "side": "l", "color": "#7c3aed"}, {"name": "Dad", "zh": "爸爸", "g": "m", "p": 0.75, "side": "l", "color": "#b45309"}], "words": ["destination", "magnificent", "canyon", "huge", "wander", "familiar", "remain", "explore", "artifact", "amaze"], "lines": [{"who": "Guide", "segs": ["Welcome to Taroko! It's one of Taiwan's most popular ", {"w": "destinations", "l": "destination"}, "."], "zh": "歡迎來到太魯閣！這是台灣最熱門的旅遊景點之一。"}, {"who": "Lily", "segs": ["Wow, look at those cliffs. They're ", {"w": "magnificent", "l": "magnificent"}, "!"], "zh": "哇，你看那些峭壁，好壯觀！"}, {"who": "Guide", "segs": ["The river took millions of years to cut this deep ", {"w": "canyon", "l": "canyon"}, " through the marble."], "zh": "河水花了幾百萬年，才在大理石中切出這道深深的峽谷。"}, {"who": "Dad", "segs": ["Those rocks above the path are ", {"w": "huge", "l": "huge"}, ". Is it safe here?"], "zh": "步道上方那些石頭好巨大，這裡安全嗎？"}, {"who": "Guide", "segs": ["Yes, but please wear your helmets and don't ", {"w": "wander", "l": "wander"}, " off the path."], "zh": "安全，但請戴好安全帽，不要離開步道亂逛。"}, {"who": "Lily", "segs": ["You seem to know every corner of this place."], "zh": "你好像對這裡每個角落都很熟。"}, {"who": "Guide", "segs": ["I grew up nearby, so I'm very ", {"w": "familiar", "l": "familiar"}, " with these trails."], "zh": "我在附近長大，所以對這些步道非常熟悉。"}, {"who": "Dad", "segs": ["What's that old stone building over there?"], "zh": "那邊那棟舊石頭建築是什麼？"}, {"who": "Guide", "segs": ["It was a police station long ago. Today, only its stone walls ", {"w": "remain", "l": "remain"}, "."], "zh": "那裡很久以前是一個駐在所，如今只剩下石牆還留著。"}, {"who": "Lily", "segs": ["Can we ", {"w": "explore", "l": "explore"}, " the Tunnel of Nine Turns next?"], "zh": "我們接下來可以去探索九曲洞嗎？"}, {"who": "Guide", "segs": ["Sure. Later, the visitor center has ", {"w": "artifacts", "l": "artifact"}, " from the Truku people, like woven bags and knives."], "zh": "當然。之後遊客中心還有太魯閣族的文物，像是編織袋和刀具。"}, {"who": "Dad", "segs": ["This place never stops ", {"w": "amazing", "l": "amaze"}, " me."], "zh": "這個地方一直讓我驚嘆不已。"}, {"who": "Lily", "segs": ["Me too. Missing Japan doesn't feel so bad now."], "zh": "我也是。現在錯過日本感覺也沒那麼糟了。"}], "expr": [["wander off", "走離、亂晃離開（原本的地方）"], ["know every corner of ...", "對……瞭若指掌"], ["be familiar with N.", "對……熟悉"], ["never stops V-ing", "一直都……、總是……"]], "usage": {"remain": "「仍然存在、留下來」"}}];
+const WORDS = {"warn": {"en": "warn", "ipa": "[wɔrn]", "pos": "v.", "zh": "警告、提醒、告誡", "unit": 1, "unitTitle": "The Story of Perseus and Medusa", "unitDir": "Unit1_The Story of Perseus and Medusa", "scene": 5}, "pregnant": {"en": "pregnant", "ipa": "[ˋprɛgnənt]", "pos": "adj.", "zh": "懷孕的", "unit": 1, "unitTitle": "The Story of Perseus and Medusa", "unitDir": "Unit1_The Story of Perseus and Medusa", "scene": 5}, "furious": {"en": "furious", "ipa": "[ˋfjʊrɪəs]", "pos": "adj.", "zh": "大發雷霆的、勃然大怒的", "unit": 1, "unitTitle": "The Story of Perseus and Medusa", "unitDir": "Unit1_The Story of Perseus and Medusa", "scene": 5}, "gaze": {"en": "gaze", "ipa": "[gez]", "pos": "n.", "zh": "凝視、注視", "unit": 1, "unitTitle": "The Story of Perseus and Medusa", "unitDir": "Unit1_The Story of Perseus and Medusa", "scene": 5}, "shiny": {"en": "shiny", "ipa": "[ˋʃaɪnɪ]", "pos": "adj.", "zh": "閃亮的；有光澤的", "unit": 1, "unitTitle": "The Story of Perseus and Medusa", "unitDir": "Unit1_The Story of Perseus and Medusa", "scene": 5}, "creep": {"en": "creep", "ipa": "[krip]", "pos": "v.", "zh": "躡手躡腳地走；緩慢行進", "unit": 1, "unitTitle": "The Story of Perseus and Medusa", "unitDir": "Unit1_The Story of Perseus and Medusa", "scene": 5}, "swift": {"en": "swift", "ipa": "[swɪft]", "pos": "adj.", "zh": "迅速的；敏捷的", "unit": 1, "unitTitle": "The Story of Perseus and Medusa", "unitDir": "Unit1_The Story of Perseus and Medusa", "scene": 5}, "sacrifice": {"en": "sacrifice", "ipa": "[ˋsækrə͵faɪs]", "pos": "n.", "zh": "祭品；獻祭、犧牲", "unit": 1, "unitTitle": "The Story of Perseus and Medusa", "unitDir": "Unit1_The Story of Perseus and Medusa", "scene": 5}, "transform": {"en": "transform", "ipa": "[trænsˋfɔrm]", "pos": "v.", "zh": "使轉變、轉換；使徹底改變", "unit": 1, "unitTitle": "The Story of Perseus and Medusa", "unitDir": "Unit1_The Story of Perseus and Medusa", "scene": 5}, "wicked": {"en": "wicked", "ipa": "[ˋwɪkɪd]", "pos": "adj.", "zh": "邪惡的、壞心的", "unit": 1, "unitTitle": "The Story of Perseus and Medusa", "unitDir": "Unit1_The Story of Perseus and Medusa", "scene": 5}, "concept": {"en": "concept", "ipa": "[ˋkɑnsɛpt]", "pos": "n.", "zh": "概念、想法", "unit": 2, "unitTitle": "Beat the Heat with Cold Water Instant Noodles", "unitDir": "Unit2_Beat the Heat with Cold Water Instant Noodles", "scene": 1}, "pour": {"en": "pour", "ipa": "[pɔr]", "pos": "v.", "zh": "倒、傾倒（液體）；大量湧出", "unit": 2, "unitTitle": "Beat the Heat with Cold Water Instant Noodles", "unitDir": "Unit2_Beat the Heat with Cold Water Instant Noodles", "scene": 1}, "original": {"en": "original", "ipa": "[əˋrɪdʒənl]", "pos": "n.", "zh": "原作、真品", "unit": 2, "unitTitle": "Beat the Heat with Cold Water Instant Noodles", "unitDir": "Unit2_Beat the Heat with Cold Water Instant Noodles", "scene": 1}, "proof": {"en": "proof", "ipa": "[pruf]", "pos": "n.", "zh": "證明；證據", "unit": 2, "unitTitle": "Beat the Heat with Cold Water Instant Noodles", "unitDir": "Unit2_Beat the Heat with Cold Water Instant Noodles", "scene": 1}, "injury": {"en": "injury", "ipa": "[ˋɪndʒərɪ]", "pos": "n.", "zh": "傷害；損害", "unit": 3, "unitTitle": "Earwax Is Not the Enemy", "unitDir": "Unit3_Earwax Is Not the Enemy", "scene": 2}, "dirt": {"en": "dirt", "ipa": "[dɝt]", "pos": "n.", "zh": "髒汙；泥土、塵土", "unit": 3, "unitTitle": "Earwax Is Not the Enemy", "unitDir": "Unit3_Earwax Is Not the Enemy", "scene": 2}, "substance": {"en": "substance", "ipa": "[ˋsʌbstəns]", "pos": "n.", "zh": "物質", "unit": 3, "unitTitle": "Earwax Is Not the Enemy", "unitDir": "Unit3_Earwax Is Not the Enemy", "scene": 2}, "infection": {"en": "infection", "ipa": "[ɪnˋfɛkʃən]", "pos": "n.", "zh": "感染、感染症", "unit": 3, "unitTitle": "Earwax Is Not the Enemy", "unitDir": "Unit3_Earwax Is Not the Enemy", "scene": 2}, "damp": {"en": "damp", "ipa": "[dæmp]", "pos": "adj.", "zh": "微濕的；潮濕的", "unit": 3, "unitTitle": "Earwax Is Not the Enemy", "unitDir": "Unit3_Earwax Is Not the Enemy", "scene": 2}, "idiom": {"en": "idiom", "ipa": "[ˋɪdɪəm]", "pos": "n.", "zh": "慣用語、成語", "unit": 4, "unitTitle": "Sweet Sayings: Fun Apple Idioms", "unitDir": "Unit4_Sweet Sayings Fun Apple Idioms", "scene": 9}, "crunchy": {"en": "crunchy", "ipa": "[ˋkrʌntʃɪ]", "pos": "adj.", "zh": "爽脆的、鮮脆的", "unit": 4, "unitTitle": "Sweet Sayings: Fun Apple Idioms", "unitDir": "Unit4_Sweet Sayings Fun Apple Idioms", "scene": 1}, "nickname": {"en": "nickname", "ipa": "[ˋnɪk͵nem]", "pos": "n./v.", "zh": "綽號、暱稱；取綽號", "unit": 4, "unitTitle": "Sweet Sayings: Fun Apple Idioms", "unitDir": "Unit4_Sweet Sayings Fun Apple Idioms", "scene": 9}, "campaign": {"en": "campaign", "ipa": "[kæmˋpen]", "pos": "n.", "zh": "（政治、商業、社會方面的）活動、運動", "unit": 4, "unitTitle": "Sweet Sayings: Fun Apple Idioms", "unitDir": "Unit4_Sweet Sayings Fun Apple Idioms", "scene": 10}, "guarantee": {"en": "guarantee", "ipa": "[͵gærənˋti]", "pos": "v.", "zh": "保證、擔保；確保", "unit": 4, "unitTitle": "Sweet Sayings: Fun Apple Idioms", "unitDir": "Unit4_Sweet Sayings Fun Apple Idioms", "scene": 10}, "device": {"en": "device", "ipa": "[dɪˋvaɪs]", "pos": "n.", "zh": "裝置；設備", "unit": 4, "unitTitle": "Sweet Sayings: Fun Apple Idioms", "unitDir": "Unit4_Sweet Sayings Fun Apple Idioms", "scene": 4}, "barrel": {"en": "barrel", "ipa": "[ˋbærəl]", "pos": "n.", "zh": "桶子、木桶", "unit": 4, "unitTitle": "Sweet Sayings: Fun Apple Idioms", "unitDir": "Unit4_Sweet Sayings Fun Apple Idioms", "scene": 7}, "spoil": {"en": "spoil", "ipa": "[spɔɪl]", "pos": "v.", "zh": "（使食物）變質；弄糟、破壞；寵壞", "unit": 4, "unitTitle": "Sweet Sayings: Fun Apple Idioms", "unitDir": "Unit4_Sweet Sayings Fun Apple Idioms", "scene": 7}, "playful": {"en": "playful", "ipa": "[ˋplefəl]", "pos": "adj.", "zh": "帶點調侃語氣的、鬧著玩的；愛玩耍的", "unit": 4, "unitTitle": "Sweet Sayings: Fun Apple Idioms", "unitDir": "Unit4_Sweet Sayings Fun Apple Idioms", "scene": 9}, "tease": {"en": "tease", "ipa": "[tiz]", "pos": "v.", "zh": "取笑；逗弄、捉弄", "unit": 4, "unitTitle": "Sweet Sayings: Fun Apple Idioms", "unitDir": "Unit4_Sweet Sayings Fun Apple Idioms", "scene": 9}, "throughout": {"en": "throughout", "ipa": "[θruˋaʊt]", "pos": "prep.", "zh": "自始至終；遍及、遍布", "unit": 5, "unitTitle": "Preparing for the Pet Hotel", "unitDir": "Unit5_Preparing for the Pet Hotel", "scene": 8}, "routine": {"en": "routine", "ipa": "[ruˋtin]", "pos": "n.", "zh": "作息、例行事項；常規、慣例", "unit": 5, "unitTitle": "Preparing for the Pet Hotel", "unitDir": "Unit5_Preparing for the Pet Hotel", "scene": 10}, "familiar": {"en": "familiar", "ipa": "[fəˋmɪljɚ]", "pos": "adj.", "zh": "熟悉的", "unit": 5, "unitTitle": "Preparing for the Pet Hotel", "unitDir": "Unit5_Preparing for the Pet Hotel", "scene": 12}, "fortunate": {"en": "fortunate", "ipa": "[ˋfɔrtʃənət]", "pos": "adj.", "zh": "幸運的", "unit": 5, "unitTitle": "Preparing for the Pet Hotel", "unitDir": "Unit5_Preparing for the Pet Hotel", "scene": 7}, "private": {"en": "private", "ipa": "[ˋpraɪvɪt]", "pos": "adj.", "zh": "私密的、不公開的；私人的", "unit": 6, "unitTitle": "Gracie Abrams: When Private Feelings Become Songs", "unitDir": "Unit6_Gracie Abrams When Private Feelings Become Songs", "scene": 6}, "ordinary": {"en": "ordinary", "ipa": "[ˋɔrdn͵ɛrɪ]", "pos": "adj.", "zh": "平凡的；普通的、平常的", "unit": 6, "unitTitle": "Gracie Abrams: When Private Feelings Become Songs", "unitDir": "Unit6_Gracie Abrams When Private Feelings Become Songs", "scene": 6}, "intimate": {"en": "intimate", "ipa": "[ˋɪntəmɪt]", "pos": "adj.", "zh": "親密的；私密的", "unit": 6, "unitTitle": "Gracie Abrams: When Private Feelings Become Songs", "unitDir": "Unit6_Gracie Abrams When Private Feelings Become Songs", "scene": 6}, "audience": {"en": "audience", "ipa": "[ˋɔdɪəns]", "pos": "n.", "zh": "聽眾；觀眾", "unit": 6, "unitTitle": "Gracie Abrams: When Private Feelings Become Songs", "unitDir": "Unit6_Gracie Abrams When Private Feelings Become Songs", "scene": 6}, "stage": {"en": "stage", "ipa": "[stedʒ]", "pos": "n.", "zh": "舞台", "unit": 6, "unitTitle": "Gracie Abrams: When Private Feelings Become Songs", "unitDir": "Unit6_Gracie Abrams When Private Feelings Become Songs", "scene": 6}, "relationship": {"en": "relationship", "ipa": "[rɪˋleʃən͵ʃɪp]", "pos": "n.", "zh": "關係；人際關係", "unit": 6, "unitTitle": "Gracie Abrams: When Private Feelings Become Songs", "unitDir": "Unit6_Gracie Abrams When Private Feelings Become Songs", "scene": 6}, "explore": {"en": "explore", "ipa": "[ɪkˋsplor]", "pos": "v.", "zh": "探索；探究", "unit": 6, "unitTitle": "Gracie Abrams: When Private Feelings Become Songs", "unitDir": "Unit6_Gracie Abrams When Private Feelings Become Songs", "scene": 12}, "energetic": {"en": "energetic", "ipa": "[͵ɛnɚˋdʒɛtɪk]", "pos": "adj.", "zh": "充滿活力的", "unit": 6, "unitTitle": "Gracie Abrams: When Private Feelings Become Songs", "unitDir": "Unit6_Gracie Abrams When Private Feelings Become Songs", "scene": 6}, "powerful": {"en": "powerful", "ipa": "[ˋpaʊɚfəl]", "pos": "adj.", "zh": "強而有力的；效力強的", "unit": 6, "unitTitle": "Gracie Abrams: When Private Feelings Become Songs", "unitDir": "Unit6_Gracie Abrams When Private Feelings Become Songs", "scene": 6}, "capital": {"en": "capital", "ipa": "[ˋkæpətḷ]", "pos": "n.", "zh": "（某活動或領域的）中心；首都", "unit": 7, "unitTitle": "December in the Capital of Christmas", "unitDir": "Unit7_December in the Capital of Christmas", "scene": 8}, "decoration": {"en": "decoration", "ipa": "[͵dɛkəˋreʃən]", "pos": "n.", "zh": "裝飾品（可數）；裝飾（不可數）", "unit": 7, "unitTitle": "December in the Capital of Christmas", "unitDir": "Unit7_December in the Capital of Christmas", "scene": 8}, "cheerful": {"en": "cheerful", "ipa": "[ˋtʃɪrfəl]", "pos": "adj.", "zh": "令人愉悅的、興高采烈的", "unit": 7, "unitTitle": "December in the Capital of Christmas", "unitDir": "Unit7_December in the Capital of Christmas", "scene": 8}, "celebration": {"en": "celebration", "ipa": "[͵sɛləˋbreʃən]", "pos": "n.", "zh": "慶典、慶祝活動；慶祝", "unit": 7, "unitTitle": "December in the Capital of Christmas", "unitDir": "Unit7_December in the Capital of Christmas", "scene": 8}, "colorful": {"en": "colorful", "ipa": "[ˋkʌləfəl]", "pos": "adj.", "zh": "色彩繽紛的；色彩鮮艷的", "unit": 7, "unitTitle": "December in the Capital of Christmas", "unitDir": "Unit7_December in the Capital of Christmas", "scene": 8}, "lively": {"en": "lively", "ipa": "[ˋlaɪvlɪ]", "pos": "adj.", "zh": "熱鬧的；充滿活力的；生動的", "unit": 7, "unitTitle": "December in the Capital of Christmas", "unitDir": "Unit7_December in the Capital of Christmas", "scene": 8}, "entertain": {"en": "entertain", "ipa": "[͵ɛntɚˋten]", "pos": "v.", "zh": "提供樂趣、消遣或娛樂", "unit": 7, "unitTitle": "December in the Capital of Christmas", "unitDir": "Unit7_December in the Capital of Christmas", "scene": 8}, "neighborhood": {"en": "neighborhood", "ipa": "[ˋnebɚ͵hʊd]", "pos": "n.", "zh": "街區、地段；鄰近地區", "unit": 7, "unitTitle": "December in the Capital of Christmas", "unitDir": "Unit7_December in the Capital of Christmas", "scene": 8}, "rush": {"en": "rush", "ipa": "[rʌʃ]", "pos": "v.", "zh": "匆忙、快速行動；急速行進", "unit": 7, "unitTitle": "December in the Capital of Christmas", "unitDir": "Unit7_December in the Capital of Christmas", "scene": 10}, "attraction": {"en": "attraction", "ipa": "[əˋtrækʃən]", "pos": "n.", "zh": "景點、具有吸引力的事物", "unit": 7, "unitTitle": "December in the Capital of Christmas", "unitDir": "Unit7_December in the Capital of Christmas", "scene": 8}, "wander": {"en": "wander", "ipa": "[ˋwɑndɚ]", "pos": "v.", "zh": "閒逛、漫步；遊蕩", "unit": 7, "unitTitle": "December in the Capital of Christmas", "unitDir": "Unit7_December in the Capital of Christmas", "scene": 12}, "plenty": {"en": "plenty", "ipa": "[ˋplɛntɪ]", "pos": "pron.", "zh": "大量、充足", "unit": 7, "unitTitle": "December in the Capital of Christmas", "unitDir": "Unit7_December in the Capital of Christmas", "scene": 8}, "aircraft": {"en": "aircraft", "ipa": "[ˋɛr͵kræft]", "pos": "n.", "zh": "飛行器；飛機", "unit": 8, "unitTitle": "The Wright Brothers: Learning to Fly", "unitDir": "Unit8_The Wright Brothers Learning to Fly", "scene": 4}, "experiment": {"en": "experiment", "ipa": "[ɪkˋspɛrəmənt]", "pos": "n.", "zh": "實驗、試驗", "unit": 8, "unitTitle": "The Wright Brothers: Learning to Fly", "unitDir": "Unit8_The Wright Brothers Learning to Fly", "scene": 4}, "effective": {"en": "effective", "ipa": "[ɪˋfɛktɪv]", "pos": "adj.", "zh": "有效的；產生預期效果的", "unit": 8, "unitTitle": "The Wright Brothers: Learning to Fly", "unitDir": "Unit8_The Wright Brothers Learning to Fly", "scene": 4}, "twist": {"en": "twist", "ipa": "[twɪst]", "pos": "v.", "zh": "扭動、轉動", "unit": 8, "unitTitle": "The Wright Brothers: Learning to Fly", "unitDir": "Unit8_The Wright Brothers Learning to Fly", "scene": 4}, "inaccurate": {"en": "inaccurate", "ipa": "[ɪnˋækjərət]", "pos": "adj.", "zh": "不準確的；不精確的", "unit": 8, "unitTitle": "The Wright Brothers: Learning to Fly", "unitDir": "Unit8_The Wright Brothers Learning to Fly", "scene": 4}, "remain": {"en": "remain", "ipa": "[rɪˋmen]", "pos": "v.", "zh": "持續存在；仍然是、保持", "unit": 8, "unitTitle": "The Wright Brothers: Learning to Fly", "unitDir": "Unit8_The Wright Brothers Learning to Fly", "scene": 12}, "mechanic": {"en": "mechanic", "ipa": "[məˋkænɪk]", "pos": "n.", "zh": "技師；修理技工", "unit": 8, "unitTitle": "The Wright Brothers: Learning to Fly", "unitDir": "Unit8_The Wright Brothers Learning to Fly", "scene": 4}, "spin": {"en": "spin", "ipa": "[spɪn]", "pos": "v.", "zh": "（使）快速旋轉", "unit": 8, "unitTitle": "The Wright Brothers: Learning to Fly", "unitDir": "Unit8_The Wright Brothers Learning to Fly", "scene": 4}, "roar": {"en": "roar", "ipa": "[rɔr]", "pos": "v.", "zh": "（引擎、風等）發出轟鳴聲；吼叫", "unit": 8, "unitTitle": "The Wright Brothers: Learning to Fly", "unitDir": "Unit8_The Wright Brothers Learning to Fly", "scene": 4}, "freezing": {"en": "freezing", "ipa": "[ˋfrizɪŋ]", "pos": "adj.", "zh": "極冷的；冰冷的", "unit": 8, "unitTitle": "The Wright Brothers: Learning to Fly", "unitDir": "Unit8_The Wright Brothers Learning to Fly", "scene": 3}, "severe": {"en": "severe", "ipa": "[səˋvɪr]", "pos": "adj.", "zh": "嚴重的、惡劣的", "unit": 9, "unitTitle": "Translation Practice: From Flight Delays to Taroko", "unitDir": "Unit9_Translation Practice From Flight Delays to Taroko", "scene": 11}, "flight": {"en": "flight", "ipa": "[flaɪt]", "pos": "n.", "zh": "航班、班機", "unit": 9, "unitTitle": "Translation Practice: From Flight Delays to Taroko", "unitDir": "Unit9_Translation Practice From Flight Delays to Taroko", "scene": 11}, "cancel": {"en": "cancel", "ipa": "[ˋkænsḷ]", "pos": "v.", "zh": "取消", "unit": 9, "unitTitle": "Translation Practice: From Flight Delays to Taroko", "unitDir": "Unit9_Translation Practice From Flight Delays to Taroko", "scene": 11}, "delay": {"en": "delay", "ipa": "[dɪˋle]", "pos": "v./n.", "zh": "延誤", "unit": 9, "unitTitle": "Translation Practice: From Flight Delays to Taroko", "unitDir": "Unit9_Translation Practice From Flight Delays to Taroko", "scene": 11}, "transportation": {"en": "transportation", "ipa": "[͵trænspɚˋteʃən]", "pos": "n.", "zh": "交通、交通運輸", "unit": 9, "unitTitle": "Translation Practice: From Flight Delays to Taroko", "unitDir": "Unit9_Translation Practice From Flight Delays to Taroko", "scene": 11}, "stay": {"en": "stay", "ipa": "[ste]", "pos": "n.", "zh": "停留、住宿（期間）", "unit": 9, "unitTitle": "Translation Practice: From Flight Delays to Taroko", "unitDir": "Unit9_Translation Practice From Flight Delays to Taroko", "scene": 11}, "accommodation": {"en": "accommodation", "ipa": "[ə͵kɑməˋdeʃən]", "pos": "n.", "zh": "住宿、住處", "unit": 9, "unitTitle": "Translation Practice: From Flight Delays to Taroko", "unitDir": "Unit9_Translation Practice From Flight Delays to Taroko", "scene": 11}, "rearrange": {"en": "rearrange", "ipa": "[͵riəˋrendʒ]", "pos": "v.", "zh": "重新安排", "unit": 9, "unitTitle": "Translation Practice: From Flight Delays to Taroko", "unitDir": "Unit9_Translation Practice From Flight Delays to Taroko", "scene": 11}, "destination": {"en": "destination", "ipa": "[͵dɛstəˋneʃən]", "pos": "n.", "zh": "旅遊目的地、景點", "unit": 9, "unitTitle": "Translation Practice: From Flight Delays to Taroko", "unitDir": "Unit9_Translation Practice From Flight Delays to Taroko", "scene": 12}, "long": {"en": "long", "ipa": "[lɔŋ]", "pos": "v.", "zh": "渴望、盼望", "unit": 9, "unitTitle": "Translation Practice: From Flight Delays to Taroko", "unitDir": "Unit9_Translation Practice From Flight Delays to Taroko", "scene": 11}, "foreign": {"en": "foreign", "ipa": "[ˋfɔrɪn]", "pos": "adj.", "zh": "外國的", "unit": 9, "unitTitle": "Translation Practice: From Flight Delays to Taroko", "unitDir": "Unit9_Translation Practice From Flight Delays to Taroko", "scene": 11}, "magnificent": {"en": "magnificent", "ipa": "[mægˋnɪfəsənt]", "pos": "adj.", "zh": "壯麗的、宏偉的", "unit": 9, "unitTitle": "Translation Practice: From Flight Delays to Taroko", "unitDir": "Unit9_Translation Practice From Flight Delays to Taroko", "scene": 12}, "canyon": {"en": "canyon", "ipa": "[ˋkænjən]", "pos": "n.", "zh": "峽谷", "unit": 9, "unitTitle": "Translation Practice: From Flight Delays to Taroko", "unitDir": "Unit9_Translation Practice From Flight Delays to Taroko", "scene": 12}, "huge": {"en": "huge", "ipa": "[hjudʒ]", "pos": "adj.", "zh": "巨大的", "unit": 9, "unitTitle": "Translation Practice: From Flight Delays to Taroko", "unitDir": "Unit9_Translation Practice From Flight Delays to Taroko", "scene": 12}, "amaze": {"en": "amaze", "ipa": "[əˋmez]", "pos": "v.", "zh": "使驚嘆、使大為驚訝", "unit": 9, "unitTitle": "Translation Practice: From Flight Delays to Taroko", "unitDir": "Unit9_Translation Practice From Flight Delays to Taroko", "scene": 12}, "postpone": {"en": "postpone", "ipa": "[postˋpon]", "pos": "v.", "zh": "延期", "unit": 9, "unitTitle": "Translation Practice: From Flight Delays to Taroko", "unitDir": "Unit9_Translation Practice From Flight Delays to Taroko", "scene": 11}, "venue": {"en": "venue", "ipa": "[ˋvɛnju]", "pos": "n.", "zh": "場地、舉辦地點", "unit": 9, "unitTitle": "Translation Practice: From Flight Delays to Taroko", "unitDir": "Unit9_Translation Practice From Flight Delays to Taroko", "scene": 6}, "artifact": {"en": "artifact", "ipa": "[ˋɑrtɪ͵fækt]", "pos": "n.", "zh": "文物、手工藝品", "unit": 9, "unitTitle": "Translation Practice: From Flight Delays to Taroko", "unitDir": "Unit9_Translation Practice From Flight Delays to Taroko", "scene": 12}, "recipe": {"en": "recipe", "ipa": "[ˋrɛsəpi]", "pos": "n.", "zh": "食譜", "unit": 10, "unitTitle": "Giving Compliments", "unitDir": "Unit10_Giving Compliments", "scene": 1}, "admire": {"en": "admire", "ipa": "[ədˋmaɪr]", "pos": "v.", "zh": "欽佩、佩服；讚賞；欣賞", "unit": 10, "unitTitle": "Giving Compliments", "unitDir": "Unit10_Giving Compliments", "scene": 2}, "otherwise": {"en": "otherwise", "ipa": "[ˋʌðɚ͵waɪz]", "pos": "adv.", "zh": "否則、要不然", "unit": 10, "unitTitle": "Giving Compliments", "unitDir": "Unit10_Giving Compliments", "scene": 2}, "crispy": {"en": "crispy", "ipa": "[ˋkrɪspi]", "pos": "adj.", "zh": "脆的、酥脆的", "unit": 10, "unitTitle": "Giving Compliments", "unitDir": "Unit10_Giving Compliments", "scene": 1}, "haircut": {"en": "haircut", "ipa": "[ˋhɛr͵kʌt]", "pos": "n.", "zh": "剪髮；剪後的髮型", "unit": 10, "unitTitle": "Giving Compliments", "unitDir": "Unit10_Giving Compliments", "scene": 2}, "suit": {"en": "suit", "ipa": "[sut]", "pos": "v.", "zh": "適合；符合", "unit": 10, "unitTitle": "Giving Compliments", "unitDir": "Unit10_Giving Compliments", "scene": 2}, "defense": {"en": "defense", "ipa": "[dɪˋfɛns]", "pos": "n.", "zh": "防守；防衛", "unit": 10, "unitTitle": "Giving Compliments", "unitDir": "Unit10_Giving Compliments", "scene": 2}, "absolutely": {"en": "absolutely", "ipa": "[ˋæbsə͵lutli]", "pos": "adv.", "zh": "一點也沒錯（口語）；完全地；絕對地", "unit": 10, "unitTitle": "Giving Compliments", "unitDir": "Unit10_Giving Compliments", "scene": 2}, "frighten": {"en": "frighten", "ipa": "[ˋfraɪtn]", "pos": "v.", "zh": "使害怕；使驚嚇", "unit": 11, "unitTitle": "Move Over, Santa: Other Winter Legends You Should Know", "unitDir": "Unit11_Move Over Santa Other Winter Legends You Should Know", "scene": 9}, "naughty": {"en": "naughty", "ipa": "[ˋnɔtɪ]", "pos": "adj.", "zh": "頑皮的；不聽話的", "unit": 11, "unitTitle": "Move Over, Santa: Other Winter Legends You Should Know", "unitDir": "Unit11_Move Over Santa Other Winter Legends You Should Know", "scene": 9}, "sack": {"en": "sack", "ipa": "[sæk]", "pos": "n.", "zh": "大袋子；麻袋", "unit": 11, "unitTitle": "Move Over, Santa: Other Winter Legends You Should Know", "unitDir": "Unit11_Move Over Santa Other Winter Legends You Should Know", "scene": 7}, "rotten": {"en": "rotten", "ipa": "[ˋrɑtn]", "pos": "adj.", "zh": "腐爛的；腐敗的", "unit": 11, "unitTitle": "Move Over, Santa: Other Winter Legends You Should Know", "unitDir": "Unit11_Move Over Santa Other Winter Legends You Should Know", "scene": 7}, "eagerly": {"en": "eagerly", "ipa": "[ˋigɚlɪ]", "pos": "adv.", "zh": "急切地；渴望地", "unit": 11, "unitTitle": "Move Over, Santa: Other Winter Legends You Should Know", "unitDir": "Unit11_Move Over Santa Other Winter Legends You Should Know", "scene": 7}, "frost": {"en": "frost", "ipa": "[frɔst]", "pos": "n.", "zh": "霜；霜凍", "unit": 11, "unitTitle": "Move Over, Santa: Other Winter Legends You Should Know", "unitDir": "Unit11_Move Over Santa Other Winter Legends You Should Know", "scene": 9}, "staff": {"en": "staff", "ipa": "[stæf]", "pos": "n.", "zh": "手杖；權杖", "unit": 11, "unitTitle": "Move Over, Santa: Other Winter Legends You Should Know", "unitDir": "Unit11_Move Over Santa Other Winter Legends You Should Know", "scene": 9}, "obedient": {"en": "obedient", "ipa": "[oˋbidɪənt]", "pos": "adj.", "zh": "聽話的；順從的", "unit": 11, "unitTitle": "Move Over, Santa: Other Winter Legends You Should Know", "unitDir": "Unit11_Move Over Santa Other Winter Legends You Should Know", "scene": 9}, "coal": {"en": "coal", "ipa": "[kol]", "pos": "n.", "zh": "煤、煤炭", "unit": 11, "unitTitle": "Move Over, Santa: Other Winter Legends You Should Know", "unitDir": "Unit11_Move Over Santa Other Winter Legends You Should Know", "scene": 9}, "despite": {"en": "despite", "ipa": "[dɪˋspaɪt]", "pos": "prep.", "zh": "儘管；雖然", "unit": 12, "unitTitle": "Boxing Day: The Second Christmas", "unitDir": "Unit12_Boxing Day The Second Christmas", "scene": 10}, "generosity": {"en": "generosity", "ipa": "[͵dʒɛnəˋrɑsətɪ]", "pos": "n.", "zh": "慷慨；寬宏大量", "unit": 12, "unitTitle": "Boxing Day: The Second Christmas", "unitDir": "Unit12_Boxing Day The Second Christmas", "scene": 7}, "feast": {"en": "feast", "ipa": "[fist]", "pos": "n.", "zh": "（宗教）節日；饗宴、盛宴", "unit": 12, "unitTitle": "Boxing Day: The Second Christmas", "unitDir": "Unit12_Boxing Day The Second Christmas", "scene": 7}, "associate": {"en": "associate", "ipa": "[əˋsoʃɪ͵et]", "pos": "v.", "zh": "使聯想到、使有關聯", "unit": 12, "unitTitle": "Boxing Day: The Second Christmas", "unitDir": "Unit12_Boxing Day The Second Christmas", "scene": 7}, "charity": {"en": "charity", "ipa": "[ˋtʃærətɪ]", "pos": "n.", "zh": "慈善（不可數）；慈善團體（可數）", "unit": 12, "unitTitle": "Boxing Day: The Second Christmas", "unitDir": "Unit12_Boxing Day The Second Christmas", "scene": 7}, "electronics": {"en": "electronics", "ipa": "[ɪ͵lɛkˋtrɑnɪks]", "pos": "n.", "zh": "電子產品（作複數用）；電子學", "unit": 12, "unitTitle": "Boxing Day: The Second Christmas", "unitDir": "Unit12_Boxing Day The Second Christmas", "scene": 10}, "clothing": {"en": "clothing", "ipa": "[ˋkloðɪŋ]", "pos": "n.", "zh": "（總稱）服裝；衣服", "unit": 12, "unitTitle": "Boxing Day: The Second Christmas", "unitDir": "Unit12_Boxing Day The Second Christmas", "scene": 10}, "bargain": {"en": "bargain", "ipa": "[ˋbɑrgən]", "pos": "n.", "zh": "便宜貨、廉價品", "unit": 12, "unitTitle": "Boxing Day: The Second Christmas", "unitDir": "Unit12_Boxing Day The Second Christmas", "scene": 10}, "grab": {"en": "grab", "ipa": "[græb]", "pos": "v.", "zh": "迅速取得；抓住", "unit": 12, "unitTitle": "Boxing Day: The Second Christmas", "unitDir": "Unit12_Boxing Day The Second Christmas", "scene": 10}, "stretch": {"en": "stretch", "ipa": "[strɛtʃ]", "pos": "v.", "zh": "（時間）持續、延續", "unit": 12, "unitTitle": "Boxing Day: The Second Christmas", "unitDir": "Unit12_Boxing Day The Second Christmas", "scene": 10}, "creature": {"en": "creature", "ipa": "[ˋkritʃɚ]", "pos": "n.", "zh": "生物、動物", "unit": 13, "unitTitle": "Surviving the Big Chill: From Frozen Frogs to Arctic Foxes", "unitDir": "Unit13_Surviving the Big Chill From Frozen Frogs to Arctic Foxes", "scene": 3}, "fatal": {"en": "fatal", "ipa": "[ˋfetḷ]", "pos": "adj.", "zh": "致命的、致死的", "unit": 13, "unitTitle": "Surviving the Big Chill: From Frozen Frogs to Arctic Foxes", "unitDir": "Unit13_Surviving the Big Chill From Frozen Frogs to Arctic Foxes", "scene": 3}, "chemistry": {"en": "chemistry", "ipa": "[ˋkɛmɪstri]", "pos": "n.", "zh": "化學；化學作用", "unit": 13, "unitTitle": "Surviving the Big Chill: From Frozen Frogs to Arctic Foxes", "unitDir": "Unit13_Surviving the Big Chill From Frozen Frogs to Arctic Foxes", "scene": 3}, "oxygen": {"en": "oxygen", "ipa": "[ˋɑksədʒən]", "pos": "n.", "zh": "氧氣", "unit": 13, "unitTitle": "Surviving the Big Chill: From Frozen Frogs to Arctic Foxes", "unitDir": "Unit13_Surviving the Big Chill From Frozen Frogs to Arctic Foxes", "scene": 3}, "vessel": {"en": "vessel", "ipa": "[ˋvɛsḷ]", "pos": "n.", "zh": "血管；容器", "unit": 13, "unitTitle": "Surviving the Big Chill: From Frozen Frogs to Arctic Foxes", "unitDir": "Unit13_Surviving the Big Chill From Frozen Frogs to Arctic Foxes", "scene": 3}, "physical": {"en": "physical", "ipa": "[ˋfɪzɪkḷ]", "pos": "adj.", "zh": "身體的；物質的", "unit": 13, "unitTitle": "Surviving the Big Chill: From Frozen Frogs to Arctic Foxes", "unitDir": "Unit13_Surviving the Big Chill From Frozen Frogs to Arctic Foxes", "scene": 3}, "adapt": {"en": "adapt", "ipa": "[əˋdæpt]", "pos": "v.", "zh": "適應（新情況）；使適應", "unit": 13, "unitTitle": "Surviving the Big Chill: From Frozen Frogs to Arctic Foxes", "unitDir": "Unit13_Surviving the Big Chill From Frozen Frogs to Arctic Foxes", "scene": 3}, "paw": {"en": "paw", "ipa": "[pɔ]", "pos": "n.", "zh": "（動物的）腳掌", "unit": 13, "unitTitle": "Surviving the Big Chill: From Frozen Frogs to Arctic Foxes", "unitDir": "Unit13_Surviving the Big Chill From Frozen Frogs to Arctic Foxes", "scene": 3}, "sink": {"en": "sink", "ipa": "[sɪŋk]", "pos": "v.", "zh": "下沉、下陷；使下沉", "unit": 13, "unitTitle": "Surviving the Big Chill: From Frozen Frogs to Arctic Foxes", "unitDir": "Unit13_Surviving the Big Chill From Frozen Frogs to Arctic Foxes", "scene": 3}, "protective": {"en": "protective", "ipa": "[prəˋtɛktɪv]", "pos": "adj.", "zh": "保護的、防護的", "unit": 13, "unitTitle": "Surviving the Big Chill: From Frozen Frogs to Arctic Foxes", "unitDir": "Unit13_Surviving the Big Chill From Frozen Frogs to Arctic Foxes", "scene": 3}, "slice": {"en": "slice", "ipa": "[slaɪs]", "pos": "n.", "zh": "（食物切下的）一片、一塊", "unit": 14, "unitTitle": "Giving Instructions: How to Make French Toast", "unitDir": "Unit14_Giving Instructions", "scene": 1}, "crack": {"en": "crack", "ipa": "[kræk]", "pos": "v.", "zh": "打破（蛋殼）；使破裂", "unit": 14, "unitTitle": "Giving Instructions: How to Make French Toast", "unitDir": "Unit14_Giving Instructions", "scene": 1}, "dip": {"en": "dip", "ipa": "[dɪp]", "pos": "v.", "zh": "把……浸入、蘸入", "unit": 14, "unitTitle": "Giving Instructions: How to Make French Toast", "unitDir": "Unit14_Giving Instructions", "scene": 1}, "melt": {"en": "melt", "ipa": "[mɛlt]", "pos": "v.", "zh": "（使）融化；（使）熔化", "unit": 14, "unitTitle": "Giving Instructions: How to Make French Toast", "unitDir": "Unit14_Giving Instructions", "scene": 1}};
+
+/* ===== 小工具 ===== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const plain = line => line.segs.map(s => typeof s === 'string' ? s : s.w).join('');
+const castOf = (scene, who) => scene.cast.find(c => c.name === who);
+
+const state = { cur: 0, mode: 'talk', zh: true, slow: false, role: 'Lily', revealed: new Set(), cloze: null };
+
+/* ===== 語音 ===== */
+const synth = 'speechSynthesis' in window ? window.speechSynthesis : null;
+const voices = { f: null, m: null };
+const F_HINT = /female|zira|samantha|aria|jenny|susan|hazel|karen|victoria|ava|allison|emma|libby|sonia|michelle|joanna|salli|kendra|kimberly|moira|tessa/i;
+const M_HINT = /\bmale|david|mark|guy|alex|daniel|fred|ryan|christopher|eric|tom|george|matthew|joey|justin|brian|aaron|oliver/i;
+function loadVoices() {
+  if (!synth) return;
+  const en = synth.getVoices().filter(v => /^en[-_]/i.test(v.lang));
+  if (!en.length) return;
+  const us = en.filter(v => /^en[-_]US/i.test(v.lang));
+  const pool = us.concat(en.filter(v => !us.includes(v)));
+  voices.f = pool.find(v => F_HINT.test(v.name)) || pool[0];
+  voices.m = pool.find(v => M_HINT.test(v.name) && !F_HINT.test(v.name)) || pool.find(v => v !== voices.f) || pool[0];
+}
+if (synth) { loadVoices(); synth.addEventListener && synth.addEventListener('voiceschanged', loadVoices); }
+
+function utter(text, c, rate) {
+  const u = new SpeechSynthesisUtterance(text);
+  const g = c ? c.g : 'f';
+  const v = g === 'm' ? voices.m : voices.f;
+  u.lang = v ? v.lang : 'en-US';
+  if (v) u.voice = v;
+  u.pitch = c && c.p ? c.p : 1;
+  u.rate = rate || (state.slow ? 0.72 : 0.95);
+  return u;
+}
+let playToken = 0, waitTimer = null;
+function stopAll() {
+  playToken++;
+  clearTimeout(waitTimer);
+  if (synth) synth.cancel();
+  document.querySelectorAll('.msg.playing, .msg.your-turn').forEach(el => el.classList.remove('playing', 'your-turn'));
+  const pb = $('play-btn');
+  if (pb) { pb.classList.remove('on'); pb.textContent = state.mode === 'role' ? '▶ 開始練習' : '▶ 播放整段'; }
+}
+function speakText(text, c, rate) {
+  if (!synth) return;
+  stopAll();
+  synth.speak(utter(text, c, rate));
+}
+function speakLine(line, scene, done) {
+  const text = plain(line);
+  let finished = false, safety = null;
+  const fin = () => { if (finished) return; finished = true; clearTimeout(safety); done(); };
+  const u = utter(text, castOf(scene, line.who));
+  u.onend = fin; u.onerror = fin;
+  safety = setTimeout(fin, 2500 + text.split(/\s+/).length * 650 * (state.slow ? 1.4 : 1));
+  synth.speak(u);
+}
+const lineEl = li => document.querySelector(`#lines .msg[data-li="${li}"]`);
+
+function playAll() {
+  if (!synth) return;
+  stopAll();
+  const token = playToken;
+  const scene = SCENES[state.cur];
+  const pb = $('play-btn');
+  if (pb) { pb.classList.add('on'); pb.textContent = '⏵ 播放中…'; }
+  let i = 0;
+  const next = () => {
+    if (token !== playToken) return;
+    document.querySelectorAll('.msg.playing').forEach(el => el.classList.remove('playing'));
+    while (i < scene.lines.length && !scene.lines[i].who) i++;
+    if (i >= scene.lines.length) { stopAll(); return; }
+    const li = i++, line = scene.lines[li];
+    const el = lineEl(li);
+    if (el) { el.classList.add('playing'); el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+    if (state.mode === 'role' && line.who === state.role && !state.revealed.has(li)) {
+      if (el) el.classList.add('your-turn');
+      const wait = (1200 + plain(line).split(/\s+/).length * 450) * (state.slow ? 1.3 : 1);
+      waitTimer = setTimeout(() => {
+        if (token !== playToken) return;
+        revealLine(li, true);
+        speakLine(line, scene, () => { waitTimer = setTimeout(next, 350); });
+      }, wait);
+    } else {
+      speakLine(line, scene, () => { waitTimer = setTimeout(next, 350); });
+    }
+  };
+  next();
+}
+
+/* ===== 統計、情境選單 ===== */
+function renderStats() {
+  const nLines = SCENES.reduce((s, sc) => s + sc.lines.filter(l => l.who).length, 0);
+  const nExpr = SCENES.reduce((s, sc) => s + sc.expr.length, 0);
+  $('stats').innerHTML = [[SCENES.length, '個生活情境'], [Object.keys(WORDS).length, '個本期單字'], [nLines, '句對話'], [nExpr, '個實用口語']]
+    .map(([n, t]) => `<div class="stat"><b>${n}</b><span>${t}</span></div>`).join('');
+}
+function renderChips() {
+  $('scene-chips').innerHTML = SCENES.map((s, i) =>
+    `<button class="chip${i === state.cur ? ' active' : ''}" role="tab" aria-selected="${i === state.cur}" data-scene="${i}"><b>S${s.id}</b>${esc(s.zh)}</button>`).join('');
+  const act = $('scene-chips').querySelector('.chip.active');
+  if (act) act.scrollIntoView({ block: 'nearest', inline: 'center' });
+}
+
+/* ===== 情境內容 ===== */
+function avatar(c) { return `<i class="av" style="background:${c.color}" aria-hidden="true">${esc(c.name[0])}</i>`; }
+function segsHTML(line) {
+  return line.segs.map(s => typeof s === 'string' ? esc(s) : `<button class="tw" data-word="${esc(s.l)}">${esc(s.w)}</button>`).join('');
+}
+function msgHTML(scene, line, li, inner) {
+  if (!line.who) return `<div class="note" data-li="${li}">${esc(plain(line))}${state.zh ? '　' + esc(line.zh) : ''}</div>`;
+  const c = castOf(scene, line.who);
+  return `<div class="msg side-${c.side}" data-li="${li}">${avatar(c)}
+    <div class="msg-main"><div class="who">${esc(c.name)} <span>${esc(c.zh)}</span></div>
+    <div class="turn-badge">🎤 輪到你說！</div>
+    <div class="bubble">${inner}</div></div></div>`;
+}
+function talkInner(line, li) {
+  return `<div class="en">${segsHTML(line)}<button class="say" data-li="${li}" aria-label="播放這句">🔊</button></div>` +
+    (state.zh ? `<div class="zh">${esc(line.zh)}</div>` : '');
+}
+function roleInner(line, li) {
+  if (line.who === state.role && !state.revealed.has(li)) {
+    return `<div class="prompt">🎤 ${esc(line.zh)}</div><button class="reveal" data-reveal="${li}">👀 看英文</button>`;
+  }
+  return talkInner(line, li);
+}
+function revealLine(li, fromPlay) {
+  state.revealed.add(li);
+  const el = lineEl(li);
+  if (!el) return;
+  const scene = SCENES[state.cur];
+  const wasPlaying = el.classList.contains('playing');
+  el.outerHTML = msgHTML(scene, scene.lines[li], li, roleInner(scene.lines[li], li));
+  if (fromPlay || wasPlaying) { const n = lineEl(li); if (n) n.classList.add('playing'); }
+}
+
+/* 克漏字狀態：blanks 依出現順序；bank 為打亂後的字庫 */
+function newCloze(scene) {
+  const blanks = [];
+  scene.lines.forEach((l, li) => l.segs.forEach(s => { if (typeof s !== 'string') blanks.push({ li, w: s.w, l: s.l }); }));
+  const bank = shuffle(blanks.map(b => ({ w: b.w.toLowerCase(), used: false })));
+  return { blanks, bank, fills: blanks.map(() => null), active: 0, checked: false };
+}
+function clozeInner(scene, line, li) {
+  const cz = state.cloze;
+  let html = '';
+  line.segs.forEach(s => {
+    if (typeof s === 'string') { html += esc(s); return; }
+    const bi = cz.blanks.findIndex(b => b.li === li && b.l === s.l);
+    const f = cz.fills[bi];
+    let cls = 'blank';
+    if (f === null) cls += ' empty';
+    if (!cz.checked && bi === cz.active) cls += ' active';
+    let ok = false;
+    if (cz.checked) { ok = f !== null && cz.bank[f].w === s.w.toLowerCase(); cls += ok ? ' ok' : ' bad'; }
+    const text = f === null ? `（${bi + 1}）` : cz.bank[f].w;
+    html += `<button class="${cls}" data-blank="${bi}" aria-label="第 ${bi + 1} 格">${esc(text)}</button>`;
+    if (cz.checked && !ok) html += `<span class="ans">${esc(s.w)}</span>`;
+  });
+  return `<div class="en">${html}</div>` + (state.zh ? `<div class="zh">${esc(line.zh)}</div>` : '');
+}
+function clozeExtras() {
+  const cz = state.cloze;
+  const filled = cz.fills.filter(f => f !== null).length;
+  const bank = `<div class="bank-box"><div class="bank-title">字庫：先點空格，再點單字填入（點已填的格子可清除）・已填 ${filled} / ${cz.blanks.length}</div>
+    <div class="bank">${cz.bank.map((b, i) => `<button class="bchip" data-chip="${i}"${b.used || cz.checked ? ' disabled' : ''}>${esc(b.w)}</button>`).join('')}</div></div>`;
+  let result = '';
+  if (cz.checked) {
+    const score = cz.blanks.filter((b, i) => cz.fills[i] !== null && cz.bank[cz.fills[i]].w === b.w.toLowerCase()).length;
+    const all = score === cz.blanks.length;
+    result = `<div class="cloze-result ${all ? 'good' : 'meh'}">${all ? '🎉 全對！' : '💪 再接再厲！'}答對 ${score} / ${cz.blanks.length}${all ? '' : '・綠字是正確答案'}</div>`;
+  }
+  return bank + `<div class="cloze-actions">
+      <button class="big-btn" data-act="check"${cz.checked || filled === 0 ? ' disabled' : ''}>✅ 檢查答案</button>
+      <button class="big-btn ghost" data-act="reset">🔁 重做（重新打亂字庫）</button>
+    </div>` + result;
+}
+
+function renderControls(scene) {
+  const ttsNote = synth ? '' : '<div class="no-tts">這個瀏覽器不支援語音朗讀，請改用 Chrome、Edge 或 Safari。</div>';
+  const zhBtn = `<button class="ctl${state.zh ? ' on' : ''}" data-act="zh">中文 ${state.zh ? '顯示中' : '已隱藏'}</button>`;
+  const slowBtn = `<button class="ctl${state.slow ? ' on' : ''}" data-act="slow">🐢 慢速</button>`;
+  if (state.mode === 'talk') {
+    return ttsNote + `<button class="ctl primary" id="play-btn" data-act="play">▶ 播放整段</button>
+      <button class="ctl" data-act="stop">⏹ 停止</button>${slowBtn}${zhBtn}
+      <div class="tip">點黃色單字看解釋，點 🔊 聽單句。</div>`;
+  }
+  if (state.mode === 'role') {
+    const picks = scene.cast.map(c => `<button class="chip${c.name === state.role ? ' active' : ''}" data-role="${esc(c.name)}">${esc(c.name)} ${esc(c.zh)}</button>`).join('');
+    return ttsNote + `<div class="role-pick"><span class="label">我要演</span>${picks}</div>
+      <button class="ctl primary" id="play-btn" data-act="play">▶ 開始練習</button>
+      <button class="ctl" data-act="stop">⏹ 停止</button>${slowBtn}${zhBtn}
+      <button class="ctl" data-act="hide-again">🙈 全部重新遮住</button>
+      <div class="tip">按「開始練習」後，其他角色會自動唸；輪到你時會停下來讓你開口，接著播放示範讓你對照。</div>`;
+  }
+  return `${zhBtn}<div class="tip">把本場的 ${scene.words.length} 個單字填回對話中，大小寫不影響判分。</div>`;
+}
+
+function renderScene() {
+  stopAll();
+  const scene = SCENES[state.cur];
+  if (!scene.cast.some(c => c.name === state.role)) state.role = scene.cast[0].name;
+  let body;
+  if (state.mode === 'cloze') {
+    if (!state.cloze) state.cloze = newCloze(scene);
+    body = scene.lines.map((l, li) => msgHTML(scene, l, li, l.who ? clozeInner(scene, l, li) : '')).join('');
+  } else if (state.mode === 'role') {
+    body = scene.lines.map((l, li) => msgHTML(scene, l, li, l.who ? roleInner(l, li) : '')).join('');
+  } else {
+    body = scene.lines.map((l, li) => msgHTML(scene, l, li, l.who ? talkInner(l, li) : '')).join('');
+  }
+  const targets = scene.words.map(w => `<button class="tchip" data-word="${esc(w)}">${esc(w)}<small>U${WORDS[w].unit}</small></button>`).join('');
+  $('scene').innerHTML = `
+    <div class="scene-head">
+      <div class="scene-num">SCENE ${scene.id} / ${SCENES.length}</div>
+      <h2>${esc(scene.zh)}<small>${esc(scene.en)}</small></h2>
+      <p class="setting">📍 ${esc(scene.setting)}</p>
+      <div class="cast"><span class="label">登場人物</span>${scene.cast.map(c => `<span class="cast-item">${avatar(c)}${esc(c.name)} ${esc(c.zh)}</span>`).join('')}</div>
+      <div class="targets"><span class="label">本場單字 ${scene.words.length}</span>${targets}</div>
+    </div>
+    <div class="modes" role="tablist" aria-label="練習模式">
+      ${[['talk', '💬 對話'], ['role', '🎭 角色扮演'], ['cloze', '✏️ 克漏字']].map(([m, t]) =>
+        `<button class="mode-btn${state.mode === m ? ' active' : ''}" role="tab" aria-selected="${state.mode === m}" data-mode="${m}">${t}</button>`).join('')}
+    </div>
+    <div class="controls">${renderControls(scene)}</div>
+    <div class="lines" id="lines">${body}</div>
+    ${state.mode === 'cloze' ? clozeExtras() : ''}
+    <div class="expr"><h3>🗣️ 實用口語句型</h3><ul>${scene.expr.map(([en, zh]) =>
+      `<li><button class="say" data-text="${esc(en)}" aria-label="播放">🔊</button><b>${esc(en)}</b>${esc(zh)}</li>`).join('')}</ul></div>
+    <div class="pager">
+      <button data-go="-1"${state.cur === 0 ? ' disabled' : ''}>← 上一個情境</button>
+      <button data-go="1"${state.cur === SCENES.length - 1 ? ' disabled' : ''}>下一個情境 →</button>
+    </div>`;
+}
+
+function goScene(i, keepMode) {
+  state.cur = Math.max(0, Math.min(SCENES.length - 1, i));
+  if (!keepMode) state.mode = 'talk';
+  state.revealed = new Set();
+  state.cloze = null;
+  try { history.replaceState(null, '', '#s' + SCENES[state.cur].id); } catch (e) {}
+  renderChips();
+  renderScene();
+}
+
+/* ===== 單字小卡 ===== */
+function openSheet(lemma) {
+  const w = WORDS[lemma];
+  if (!w) return;
+  const sc = SCENES.find(s => s.id === w.scene);
+  const usage = sc && sc.usage ? sc.usage[lemma] : '';
+  $('sheet-body').innerHTML = `
+    <div class="sh-top"><span class="sh-en">${esc(w.en)}</span><span class="sh-ipa">${esc(w.ipa)}</span><span class="sh-pos">${esc(w.pos)}</span></div>
+    <div class="sh-zh">${esc(w.zh)}</div>
+    ${usage ? `<div class="sh-usage">💡 本句用法：${esc(usage)}</div>` : ''}
+    <div class="sh-src">出自 Unit ${w.unit}｜${esc(w.unitTitle)}・用在 Scene ${w.scene}</div>
+    <div class="sh-actions">
+      <button class="ctl primary" data-say-word="${esc(w.en)}">🔊 發音</button>
+      <a class="ctl" href="../${encodeURI(w.unitDir)}/03_互動圖文學習講義.html">📖 回原課講義</a>
+    </div>`;
+  $('sheet').hidden = false;
+  speakText(w.en, null, 0.85);
+}
+function closeSheet() { $('sheet').hidden = true; }
+$('sheet-close').addEventListener('click', closeSheet);
+$('sheet').addEventListener('click', e => {
+  if (e.target.id === 'sheet') closeSheet();
+  const b = e.target.closest('[data-say-word]');
+  if (b) speakText(b.dataset.sayWord, null, 0.85);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+
+/* ===== 涵蓋表 ===== */
+function renderCoverage() {
+  const byUnit = {};
+  Object.values(WORDS).forEach(w => (byUnit[w.unit] = byUnit[w.unit] || []).push(w));
+  $('coverage').innerHTML = Object.keys(byUnit).sort((a, b) => a - b).map(u =>
+    `<div class="cov-unit"><div class="cov-title">Unit ${u}｜${esc(byUnit[u][0].unitTitle)}</div>
+     <div class="cov-list">${byUnit[u].map(w => `<button class="cov" data-jump="${esc(w.en)}">${esc(w.en)}<small>S${w.scene}</small></button>`).join('')}</div></div>`).join('');
+}
+function jumpTo(lemma) {
+  const w = WORDS[lemma];
+  goScene(w.scene - 1);
+  const scene = SCENES[state.cur];
+  const li = scene.lines.findIndex(l => l.segs.some(s => typeof s !== 'string' && s.l === lemma));
+  const el = lineEl(li);
+  if (el) {
+    el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    el.classList.add('flash');
+    setTimeout(() => el.classList.remove('flash'), 1700);
+  }
+}
+
+/* ===== 事件 ===== */
+$('scene-chips').addEventListener('click', e => {
+  const b = e.target.closest('[data-scene]');
+  if (b) goScene(Number(b.dataset.scene));
+});
+$('coverage').addEventListener('click', e => {
+  const b = e.target.closest('[data-jump]');
+  if (b) jumpTo(b.dataset.jump);
+});
+$('scene').addEventListener('click', e => {
+  const t = e.target;
+  const scene = SCENES[state.cur];
+  let b;
+  if ((b = t.closest('[data-word]'))) { openSheet(b.dataset.word); return; }
+  if ((b = t.closest('[data-mode]'))) {
+    if (state.mode !== b.dataset.mode) { state.mode = b.dataset.mode; state.revealed = new Set(); state.cloze = null; renderScene(); }
+    return;
+  }
+  if ((b = t.closest('[data-go]'))) { goScene(state.cur + Number(b.dataset.go), true); window.scrollTo({ top: $('scene').offsetTop - 70, behavior: 'smooth' }); return; }
+  if ((b = t.closest('[data-role]'))) { state.role = b.dataset.role; state.revealed = new Set(); renderScene(); return; }
+  if ((b = t.closest('[data-reveal]'))) { revealLine(Number(b.dataset.reveal)); return; }
+  if ((b = t.closest('.say[data-li]'))) { const l = scene.lines[Number(b.dataset.li)]; speakText(plain(l), castOf(scene, l.who)); return; }
+  if ((b = t.closest('.say[data-text]'))) { speakText(b.dataset.text.replace(/\.\.\.|…/g, ''), null); return; }
+  if ((b = t.closest('[data-blank]'))) {
+    const cz = state.cloze; if (cz.checked) return;
+    const bi = Number(b.dataset.blank);
+    if (cz.fills[bi] !== null) { cz.bank[cz.fills[bi]].used = false; cz.fills[bi] = null; }
+    cz.active = bi;
+    const y = window.scrollY; renderScene(); window.scrollTo(0, y);
+    return;
+  }
+  if ((b = t.closest('[data-chip]'))) {
+    const cz = state.cloze; if (cz.checked) return;
+    const ci = Number(b.dataset.chip);
+    let target = cz.fills[cz.active] === null ? cz.active : cz.fills.findIndex(f => f === null);
+    if (target < 0) return;
+    cz.fills[target] = ci; cz.bank[ci].used = true;
+    const after = cz.fills.findIndex((f, i) => f === null && i > target);
+    cz.active = after >= 0 ? after : cz.fills.findIndex(f => f === null);
+    if (cz.active < 0) cz.active = target;
+    const y = window.scrollY; renderScene(); window.scrollTo(0, y);
+    return;
+  }
+  if ((b = t.closest('[data-act]'))) {
+    const act = b.dataset.act;
+    if (act === 'play') playAll();
+    else if (act === 'stop') stopAll();
+    else if (act === 'slow') { state.slow = !state.slow; b.classList.toggle('on', state.slow); }
+    else if (act === 'zh') { state.zh = !state.zh; const y = window.scrollY; renderScene(); window.scrollTo(0, y); }
+    else if (act === 'hide-again') { state.revealed = new Set(); renderScene(); }
+    else if (act === 'check') { state.cloze.checked = true; const y = window.scrollY; renderScene(); window.scrollTo(0, y); }
+    else if (act === 'reset') { state.cloze = null; renderScene(); }
+  }
+});
+
+/* ===== 啟動 ===== */
+const m = location.hash.match(/^#s(\d+)$/);
+const start = m ? SCENES.findIndex(s => s.id === Number(m[1])) : 0;
+renderStats();
+renderCoverage();
+goScene(start >= 0 ? start : 0);
+</script>
+</body>
+</html>
