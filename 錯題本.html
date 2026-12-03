@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>錯題本</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --ink: #0f172a; --muted: #64748b; --border: #e2e8f0;
+      --primary: #2563eb; --primary-light: #eff6ff; --ok: #047857; --ok-bg: #ecfdf5; --bad: #be123c; --bad-bg: #fff1f2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; padding-bottom: 3rem; }
+    header { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); color: #fff; padding: 2.2rem 1.5rem 2rem; text-align: center; }
+    header h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 900; }
+    header p { color: #94a3b8; margin-top: 0.4rem; }
+    header a { color: #93c5fd; font-weight: 800; text-decoration: none; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 1rem; }
+    .toolbar { position: sticky; top: 0; z-index: 10; background: rgba(248, 250, 252, 0.96); backdrop-filter: blur(6px); border-bottom: 1px solid var(--border); padding: 0.8rem 0; margin-bottom: 1.2rem; }
+    .toolbar-inner { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .tab { border: 1.5px solid var(--border); background: #fff; color: var(--ink); border-radius: 999px; padding: 0.35rem 0.9rem; font-size: 0.9rem; font-weight: 800; cursor: pointer; font-family: inherit; }
+    .tab .count { color: var(--muted); font-weight: 700; font-size: 0.8rem; margin-left: 0.3rem; }
+    .tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .tab.active .count { color: #dbeafe; }
+    .summary { color: var(--muted); font-weight: 700; margin-bottom: 1rem; font-size: 0.92rem; }
+    .unit { margin-bottom: 1.6rem; }
+    .unit h2 { font-size: 1.05rem; font-weight: 900; margin-bottom: 0.6rem; display: flex; gap: 0.5rem; align-items: baseline; flex-wrap: wrap; }
+    .unit h2 small { color: var(--muted); font-size: 0.8rem; font-weight: 700; }
+    .item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 0.8rem 0.95rem; margin-bottom: 0.6rem; }
+    .meta { display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; font-size: 0.75rem; font-weight: 800; color: var(--muted); margin-bottom: 0.35rem; }
+    .chip { background: var(--primary-light); color: var(--primary); padding: 0.08rem 0.5rem; border-radius: 6px; }
+    .q { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.45rem; }
+    .ans { display: grid; gap: 0.3rem; font-size: 0.88rem; }
+    .ans div { padding: 0.25rem 0.6rem; border-radius: 6px; }
+    .mine { background: var(--bad-bg); color: var(--bad); }
+    .right { background: var(--ok-bg); color: var(--ok); font-weight: 800; }
+    .actions { display: flex; gap: 0.5rem; margin-top: 0.55rem; flex-wrap: wrap; }
+    .btn { font-family: inherit; font-size: 0.82rem; font-weight: 800; border-radius: 8px; padding: 0.3rem 0.75rem; cursor: pointer; text-decoration: none; border: 1.5px solid var(--border); background: #fff; color: #334155; }
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn.done { border-color: #10b981; color: var(--ok); }
+    .empty { text-align: center; color: var(--muted); padding: 3rem 1rem; line-height: 1.9; }
+    .foot { margin-top: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.6rem; color: var(--muted); font-size: 0.8rem; }
+    .btn.danger:hover { border-color: var(--bad); color: var(--bad); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📕 錯題本</h1>
+    <p>各單元 15 題檢測與學測特訓答錯的題目，會自動收進這裡｜<a href="./index.html">← 回講義首頁</a></p>
+  </header>
+  <div class="toolbar"><div class="container toolbar-inner" id="tabs"></div></div>
+  <main class="container">
+    <div class="summary" id="summary"></div>
+    <div id="list"></div>
+    <div class="foot">
+      <span>紀錄只存在這台裝置的這個瀏覽器裡；換手機或清除瀏覽資料就會不見。</span>
+      <button class="btn danger" id="clear-all">清除全部作答紀錄</button>
+    </div>
+  </main>
+  <script>
+    const KEY = 'ie-progress-v1';
+    const PAGE_LABEL = { '03': '原文講義', '04': '改寫・報導', '05': '改寫・對話', '06': '改寫・故事', '07': '改寫・議論', '08': '學測特訓' };
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
+    const save = d => localStorage.setItem(KEY, JSON.stringify(d));
+    const issueLabel = i => i.slice(0, 4) + ' 年 ' + Number(i.slice(4)) + ' 月號';
+    const unitName = dir => { const m = dir.match(/^Unit(\w+?)_(.*)$/); return m ? `Unit ${m[1]}・${m[2]}` : dir; };
+    const link = (page, q) => './' + page.split('/').map(encodeURIComponent).join('/') + '#ieq-' + q;
+    let current = 'all';
+
+    function render() {
+      const d = load(), wrong = Object.entries(d.wrong || {});
+      const issues = [...new Set(wrong.map(([, w]) => w.page.slice(0, 6)))].sort().reverse();
+      if (current !== 'all' && !issues.includes(current)) current = 'all';
+      document.getElementById('tabs').innerHTML = [['all', '全部', wrong.length], ...issues.map(i => [i, issueLabel(i), wrong.filter(([, w]) => w.page.startsWith(i)).length])]
+        .map(([k, label, n]) => `<button class="tab${k === current ? ' active' : ''}" data-k="${k}">${label}<span class="count">${n}</span></button>`).join('');
+      const list = wrong.filter(([, w]) => current === 'all' || w.page.startsWith(current));
+      const pages = Object.values(d.pages || {}).filter(p => Object.keys(p.res || {}).length).length;
+      document.getElementById('summary').textContent = `待複習 ${list.length} 題｜已作答 ${pages} 份測驗`;
+      if (!list.length) {
+        document.getElementById('list').innerHTML = `<div class="empty">目前沒有錯題 🎉<br>做完各單元的 15 題檢測或學測特訓後，答錯的題目會自動收進這裡。<br>之後再答對同一題，它會自動移出錯題本。</div>`;
+        return;
+      }
+      const groups = {};
+      list.forEach(([k, w]) => { const u = w.page.split('/').slice(0, 2).join('/'); (groups[u] = groups[u] || []).push([k, w]); });
+      document.getElementById('list').innerHTML = Object.keys(groups).sort().reverse().map(u => {
+        const [issue, dir] = u.split('/');
+        const items = groups[u].sort((a, b) => a[1].page.localeCompare(b[1].page) || (+a[1].q.slice(1)) - (+b[1].q.slice(1)));
+        return `<section class="unit"><h2>${esc(unitName(dir))}<small>${issueLabel(issue)}・${items.length} 題</small></h2>` +
+          items.map(([k, w]) => {
+            const file = w.page.split('/')[2];
+            return `<div class="item">
+              <div class="meta"><span class="chip">${PAGE_LABEL[file.slice(0, 2)] || file}</span><span>第 ${esc(w.q.slice(1))} 題</span><span>${new Date(w.at).toLocaleDateString('zh-TW')}</span></div>
+              <div class="q">${esc(w.text || '（題目文字未記錄，請回原題查看）')}</div>
+              <div class="ans"><div class="mine">✗ 你的答案：${esc(w.mine)}</div><div class="right">✓ 正解：${esc(w.right)}</div></div>
+              <div class="actions"><a class="btn" href="${link(w.page, w.q)}">回到原題看解析 ↗</a><button class="btn done" data-del="${esc(k)}">✓ 已掌握，移出錯題本</button></div>
+            </div>`;
+          }).join('') + '</section>';
+      }).join('');
+    }
+
+    document.getElementById('tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) { current = b.dataset.k; render(); } });
+    document.getElementById('list').addEventListener('click', e => {
+      const b = e.target.closest('[data-del]'); if (!b) return;
+      const d = load(); delete d.wrong[b.dataset.del]; save(d); render();
+    });
+    document.getElementById('clear-all').addEventListener('click', () => {
+      if (confirm('確定要清除全部作答紀錄與錯題嗎？清除後無法復原。')) { localStorage.removeItem(KEY); render(); }
+    });
+    window.addEventListener('storage', render);
+    render();
+  </script>
+</body>
+</html>

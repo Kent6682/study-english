@@ -2655,5 +2655,94 @@
       }
     }
   </script>
+<script id="ie-progress">
+/* 測驗作答紀錄（存在本機瀏覽器 localStorage，首頁與錯題本讀取） */
+(function () {
+  var KEY = 'ie-progress-v1';
+  var FN = /^\s*(checkAns|answerQuiz|check|ans|checkChoice)\s*\((.*)\)\s*;?\s*$/;
+  var m = decodeURIComponent(location.pathname).match(/(\d{6})\/([^\/]+)\/([^\/]+\.html)$/);
+  if (!m) return;
+  var page = m[1] + '/' + m[2] + '/' + m[3];
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} }
+  function parse(el) {
+    var a = (el.getAttribute && el.getAttribute('onclick') || '').match(FN), q;
+    if (!a) return null;
+    if (a[1] === 'checkChoice') q = (a[2].match(/^\s*'([^']+)'/) || [])[1];
+    else if (a[1] === 'answerQuiz') { q = (a[2].match(/'q?(\d+)-exp'/) || [])[1]; q = q && 'q' + q; }
+    else { q = (a[2].match(/,\s*(\d+)\s*$/) || [])[1]; q = q && 'q' + q; }
+    return q ? { q: q, ok: /,\s*true\b/.test(a[2]) } : null;
+  }
+  function txt(el) { return (el.textContent || '').replace(/\s+/g, ' ').trim(); }
+  function scope(btn) { return btn.closest('.quiz-q,.q-block,.q-card') || btn.parentElement; }
+  function clozeCtx(btn, q) {
+    var n = q.replace(/\D/g, ''), re = new RegExp('(__\\s*' + n + '\\s*__|\\(\\s*' + n + '\\s*\\))');
+    var start = btn.closest('.quiz-q,.q-block,.q-card') || btn;
+    for (var node = start, hops = 0; node && hops < 40; hops++) {
+      var s = node.previousElementSibling;
+      if (!s) { node = node.parentElement; continue; }
+      node = s;
+      var t = txt(s);
+      if (t.length > 80 && re.test(t)) {
+        var sent = t.split(/(?<=[.!?])\s+/).filter(function (x) { return re.test(x); })[0];
+        return sent || t.slice(0, 200);
+      }
+    }
+    return '';
+  }
+  function qText(btn, q) {
+    var t = qBase(btn);
+    if (t.length < 45 || /\(__\d+__\)|填入/.test(t)) { var c = clozeCtx(btn, q); if (c) t += ' ｜ 文章：' + c; }
+    return t;
+  }
+  function qBase(btn) {
+    var box = btn.closest('.quiz-q,.q-block,.q-card');
+    if (box) {
+      var p = box.querySelector('.q-prompt');
+      if (p) return txt(p);
+      var c = box.cloneNode(true);
+      c.querySelectorAll('button,.quiz-exp,.q-meta,details,[id$="-exp"],.options-grid,.feedback-box,textarea,input').forEach(function (n) { n.remove(); });
+      return txt(c);
+    }
+    for (var s = btn.previousElementSibling; s; s = s.previousElementSibling) if (s.tagName !== 'BUTTON') return txt(s);
+    return '';
+  }
+  var all = Array.prototype.slice.call(document.querySelectorAll('[onclick]'));
+  var total = {}; all.forEach(function (el) { var r = parse(el); if (r) total[r.q] = 1; });
+  var nTotal = Object.keys(total).length;
+  if (!nTotal) return;
+  var seen = {};
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest('[onclick]');
+    if (!el) return;
+    var on = el.getAttribute('onclick') || '';
+    if (/^\s*(resetQuiz|resetAll)\s*\(/.test(on)) {
+      seen = {}; var d0 = load(); if (d0.pages && d0.pages[page]) { d0.pages[page].res = {}; save(d0); } return;
+    }
+    var r = parse(el);
+    if (!r || el.disabled || seen[r.q]) return;
+    seen[r.q] = 1;
+    var opts = Array.prototype.slice.call(scope(el).querySelectorAll('[onclick]')).filter(function (b) { var x = parse(b); return x && x.q === r.q; });
+    var right = opts.filter(function (b) { return parse(b).ok; }).map(txt).join(' / ');
+    var d = load(); d.pages = d.pages || {}; d.wrong = d.wrong || {};
+    var p = d.pages[page] = d.pages[page] || { res: {} };
+    p.title = document.title; p.total = nTotal; p.res = p.res || {}; p.res[r.q] = r.ok ? 1 : 0; p.at = Date.now();
+    var k = page + '#' + r.q;
+    if (r.ok) delete d.wrong[k];
+    else d.wrong[k] = { page: page, q: r.q, title: document.title, text: qText(el, r.q).slice(0, 400), mine: txt(el), right: right, at: Date.now() };
+    save(d);
+  }, true);
+  if (location.hash.indexOf('#ieq-') === 0) {
+    var want = location.hash.slice(5);
+    var hit = all.filter(function (el) { var r = parse(el); return r && r.q === want; })[0];
+    if (hit) setTimeout(function () {
+      var t = hit.closest('.quiz-q,.q-block,.q-card') || hit;
+      t.scrollIntoView({ block: 'center' });
+      t.style.outline = '3px solid #f59e0b'; t.style.outlineOffset = '4px';
+      setTimeout(function () { t.style.outline = ''; }, 2500);
+    }, 300);
+  }
+})();
+</script>
 </body>
 </html>

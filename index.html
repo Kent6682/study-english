@@ -102,6 +102,16 @@
     .sub-links a { color: var(--muted); text-decoration: none; }
     .sub-links a:hover { color: var(--primary); text-decoration: underline; }
     noscript p { padding: 2rem 0; text-align: center; color: var(--muted); }
+    .hdr-link {
+      display: inline-block; margin-top: 0.9rem; padding: 0.35rem 1rem; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff; text-decoration: none; font-weight: 800; font-size: 0.9rem;
+    }
+    .hdr-link:hover { background: rgba(255, 255, 255, 0.2); }
+    .hdr-link .count { background: #f43f5e; color: #fff; border-radius: 999px; padding: 0 0.45rem; margin-left: 0.35rem; font-size: 0.78rem; }
+    .progress-row { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+    .pg { font-size: 0.7rem; font-weight: 800; padding: 0.08rem 0.42rem; border-radius: 6px; background: #f1f5f9; color: #475569; }
+    .pg.full { background: #ecfdf5; color: #047857; }
   </style>
 </head>
 <body>
@@ -109,6 +119,7 @@
   <header>
     <h1>互動英文講義</h1>
     <p>積木拆句・圖解文法・四大文體改寫・15題大考實戰</p>
+    <a class="hdr-link" href="./錯題本.html">📕 錯題本<span class="count" id="wrong-count" hidden></span></a>
   </header>
 
   <div class="toolbar">
@@ -319,6 +330,25 @@
     const issueLabel = issue => issue.slice(0, 4) + ' 年 ' + Number(issue.slice(4)) + ' 月號';
     const issues = [...new Set(UNITS.map(u => u.issue))].sort().reverse();
 
+    /* 作答紀錄：各頁測驗由 <script id="ie-progress"> 寫入 localStorage */
+    const PROGRESS = (() => { try { return JSON.parse(localStorage.getItem('ie-progress-v1')) || {}; } catch (e) { return {}; } })();
+    const PG_LABEL = { '03': '原文', '04': '報導', '05': '對話', '06': '故事', '07': '議論', '08': '學測' };
+    function progressRow(u) {
+      const pages = PROGRESS.pages || {}, prefix = u.issue + '/' + u.dir + '/';
+      const chips = Object.keys(pages).filter(k => k.startsWith(prefix)).sort().map(k => {
+        const p = pages[k], res = Object.values(p.res || {});
+        if (!res.length) return '';
+        const ok = res.filter(Boolean).length, full = res.length >= p.total;
+        const label = PG_LABEL[k.slice(prefix.length, prefix.length + 2)] || '測驗';
+        return `<span class="pg${full ? ' full' : ''}" title="${full ? '已完成' : '作答 ' + res.length + ' / ' + p.total + ' 題'}">${label} ${ok}/${p.total}${full ? '' : '…'}</span>`;
+      }).join('');
+      return chips ? `<div class="progress-row">📊 ${chips}</div>` : '';
+    }
+    {
+      const n = Object.keys(PROGRESS.wrong || {}).length, el = document.getElementById('wrong-count');
+      if (n) { el.textContent = n; el.hidden = false; }
+    }
+
     function card(u) {
       const rw = REWRITES.map(r => (r[1].startsWith('05_') && u.r2 !== 'dialog') ? OLD_R2 : r).map(([label, file, title]) =>
         `<a class="btn-rewrite" href="${href(u, file)}" title="${esc(title)}" aria-label="${esc(title)}">${label}</a>`).join('');
@@ -339,6 +369,7 @@
           <div class="unit-title-en">${esc(u.en)}</div>
           <div class="unit-title-zh">${esc(u.zh)}</div>
           ${links}
+          ${progressRow(u)}
           <div class="sub-links">${docs}</div>
         </div>
       </div>`;
